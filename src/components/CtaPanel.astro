@@ -1,0 +1,120 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  title: string;
+  body?: string;
+  eyebrow?: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  title,
+  body,
+  eyebrow,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+---
+
+<section class="cta-panel">
+  <div class="cta-copy">
+    {eyebrow ? (
+      <span class="cta-eyebrow"><i aria-hidden="true"></i>{eyebrow}</span>
+    ) : null}
+    <h2>{title}</h2>
+    {body ? <p>{body}</p> : null}
+  </div>
+  <div class="cta-actions">
+    <Button href={primaryHref} variant="primary">{primaryLabel}</Button>
+    {secondaryLabel && secondaryHref ? (
+      <a class="cta-secondary" href={secondaryHref}>{secondaryLabel} <span aria-hidden="true">&rarr;</span></a>
+    ) : null}
+  </div>
+</section>
+
+<style>
+  .cta-panel {
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem 2.1rem;
+    border: 1px solid var(--invert-hair);
+    border-radius: var(--radius-panel);
+    background: var(--invert-bg);
+    color: var(--invert-fg);
+  }
+
+  @media (min-width: 768px) {
+    .cta-panel {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 2.6rem 2.75rem 2.7rem;
+    }
+  }
+
+  .cta-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 620;
+    letter-spacing: 0.075em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: var(--invert-muted);
+  }
+
+  .cta-eyebrow i {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  .cta-panel h2 {
+    color: inherit;
+    font-size: clamp(2rem, 4.8vw, 3.35rem);
+    font-weight: 730;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .cta-panel p {
+    margin-top: 0.65rem;
+    max-width: 34rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--invert-muted);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.4rem;
+  }
+
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid var(--invert-fg);
+    font-size: 0.9rem;
+    font-weight: 580;
+    color: var(--invert-fg);
+    text-decoration: none;
+  }
+
+  .cta-secondary:hover {
+    opacity: 0.78;
+  }
+</style>

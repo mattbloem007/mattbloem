@@ -1,0 +1,108 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+
+const site = await import("../data/site.json").then((m) => m.default);
+const email = site.contact.email;
+---
+
+<Layout
+  title="Privacy Policy — Matthew Bloemetje"
+  description="How Matthew Bloemetje handles personal information — no tracking pixels, no data selling, privacy by default."
+>
+  <PageHead
+    eyebrow="Legal"
+    title="Privacy Policy"
+    lede="The short version: this site has no advertising trackers, no third-party analytics, and no data-selling scripts. Here's the full picture."
+  >
+    <p class="note mt-5">Last updated: December 2026</p>
+  </PageHead>
+
+  <section class="pb-16 pt-2 md:pb-24 md:pt-4">
+    <div class="container max-w-3xl">
+      <div class="card legal-body">
+        <div class="legal-section">
+          <h2>The short version</h2>
+          <p>
+            This site does not use advertising trackers, third-party analytics, or data-selling
+            scripts. I only collect information you choose to send me so I can reply to your
+            enquiry and, if we work together, deliver your project.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>What I collect</h2>
+          <ul>
+            <li>Details you provide through the contact or project intake forms, or by email — such as your name, email address, business name, website, and project details.</li>
+            <li>Standard technical information that hosting providers may log to keep the site secure and running, such as IP address, browser type, and requested page.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2>How I use it</h2>
+          <p>
+            I use your details only to respond to your enquiry, prepare a quote or scope, deliver
+            agreed work, and meet legal or accounting obligations. I do not sell, rent, or trade
+            your information, and I do not add you to marketing lists.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Cookies and analytics</h2>
+          <p>
+            This site does not set marketing or tracking cookies. If analytics are added in
+            future, they will be privacy-respecting and self-hosted where practical.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Sharing</h2>
+          <p>
+            I share information only with service providers needed to run this site and my work —
+            for example hosting, email, form handling, or scheduling providers — and only to the
+            extent needed for them to provide that service. They may not use your data for their
+            own marketing.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Retention</h2>
+          <p>
+            Enquiry details are kept only as long as needed to respond and, if we work together,
+            for the duration of the project and any legal or accounting period afterwards. You
+            can ask me to delete your enquiry at any time.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Your rights</h2>
+          <p>
+            You may request access to, correction of, or deletion of the personal information you
+            have sent me. Email <a href={`mailto:${email}`}>{email}</a>
+            and I will respond as soon as reasonably possible.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Changes</h2>
+          <p>
+            I may update this policy as the site changes. The date at the top shows the latest
+            revision.
+          </p>
+        </div>
+      </div>
+
+      <div class="card mt-5">
+        <h2 class="text-[1.35rem] font-[680] tracking-[-0.02em]">Questions?</h2>
+        <p class="mt-2 text-[0.95rem] leading-[1.6] text-[var(--ink-soft)]">
+          Contact me at <a href={`mailto:${email}`} class="font-medium text-[var(--accent-strong)] underline underline-offset-4 break-words">{email}</a>.
+        </p>
+      </div>
+
+      <p class="note mt-8">
+        This is a plain-language starting point, not legal advice. Have it reviewed for your
+        jurisdiction before launching.
+      </p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,130 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+
+const values = [
+  {
+    number: "01",
+    title: "Sovereign by design",
+    body: "A website should be an asset you own. I build on open tools, hand over the code, content and hosting, and make sure everything keeps working without me.",
+  },
+  {
+    number: "02",
+    title: "Built to serve good",
+    body: "I work with people and brands doing genuine good in the world. That means honest interfaces, straightforward pricing, privacy-respecting pages and no pressure tactics — work I can stand behind.",
+  },
+  {
+    number: "03",
+    title: "Plain language, practical craft",
+    body: "Clear scope, fixed pricing and documentation you can actually read. The code stays clean, the site is fast and accessible, and you're never left guessing what's going on.",
+  },
+  {
+    number: "04",
+    title: "Light on the planet",
+    body: "Every build is made to be light: pre-built pages, one self-hosted typeface, compressed images and only the scripts a task needs. I choose simple tools that last, so there's less to run and less to replace. Hosting still uses energy, so the aim is a smaller, longer-lived footprint — not a claim of zero.",
+  },
+];
+
+const commitments = [
+  "Yours to own and move",
+  "Privacy-respecting pages",
+  "Honest interfaces",
+  "Accessible by default",
+  "Fixed price in writing",
+  "Handover you can use",
+  "Lightweight by default",
+];
+
+const seo = {
+  title: "Values — Ownership, Craft & a Lighter Web | Matthew Bloemetje",
+  description:
+    "Four commitments that guide every project: ownership, useful work, plain-language craft, and a lighter web footprint.",
+};
+---
+
+<Layout title={seo.title} description={seo.description}>
+  <PageHead
+    eyebrow="Values"
+    title="What I build on."
+    lede="I started this studio because the web can be more humane — for the people who own websites, the people who visit them and the resources it runs on. Four commitments guide every project."
+  />
+
+  <section class="pb-12 md:pb-16">
+    <div class="container grid gap-5 sm:grid-cols-2">
+      {values.map((value) => (
+        <article class="card">
+          <span class="num" aria-hidden="true">{value.number}</span>
+          <h2 class="value-title">{value.title}</h2>
+          <p class="value-copy">{value.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--hair)] py-12 md:py-16">
+    <div class="container">
+      <span class="label">In practice</span>
+      <h2 class="mt-3 text-[clamp(2rem,4.2vw,3rem)] leading-none tracking-[-0.04em]">
+        What that looks like.
+      </h2>
+      <ul class="mt-8 flex flex-wrap gap-2.5">
+        {commitments.map((commitment) => (
+          <li class="commit-chip">
+            <span class="commit-dot" aria-hidden="true"></span>{commitment}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-16 pt-4 md:pb-24">
+    <div class="container">
+      <CtaPanel
+        title="Values should show up in the work."
+        body="If that sounds like how you want your website built, let's talk. If we're not a fit, I'll tell you honestly and point you somewhere useful."
+        primaryLabel="Book a call"
+        primaryHref="/book"
+        secondaryLabel="See my approach"
+        secondaryHref="/approach"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .value-title {
+    margin-top: 1.15rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.5rem);
+    line-height: 1.15;
+  }
+
+  .value-copy {
+    margin-top: 0.7rem;
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .commit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 0.9rem;
+    font-weight: 540;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .commit-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+</style>

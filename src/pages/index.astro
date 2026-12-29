@@ -1,0 +1,434 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Button from "../components/Button.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import { getLatestProjects } from "../utils/content";
+
+const seo = {
+  title: "Matthew Bloemetje — Self-Hosted Websites You Own Forever",
+  description:
+    "Self-hosted websites you own outright. One-time fixed-price builds, fast lightweight pages and a handover you can use — from a South African studio.",
+  keywords:
+    "self-hosted websites, web designer South Africa, one-time website pricing, website ownership, ecommerce website, lightweight websites, Astro developer",
+};
+
+const projects = await getLatestProjects(3);
+
+const facts = [
+  ["Price", "Fixed in writing, quoted upfront"],
+  ["Build", "One-time, yours to keep"],
+  ["Footprint", "Static pages, one font, compressed images"],
+  ["Handover", "Code, domain and content are yours"],
+];
+
+const ownership = [
+  ["Domain", "Registered in your name"],
+  ["Hosting", "Your accounts, your bill"],
+  ["Code", "Handed over on delivery"],
+  ["Content", "Export anytime, yours to move"],
+];
+
+const formatCategory = (category: string) =>
+  category.charAt(0).toUpperCase() + category.slice(1);
+---
+
+<Layout title={seo.title} description={seo.description} keywords={seo.keywords}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy animate-rise">
+        <span class="eyebrow">Independent web studio — South Africa</span>
+        <h1>Websites you own.<br /><span class="hero-forever">Forever.</span></h1>
+      </div>
+
+      <div class="hero-side animate-rise">
+        <p class="hero-lede">
+          I design and build fast, independent websites — your domain, your content, your code.
+          One-time build, yours to keep.
+        </p>
+        <div class="hero-actions">
+          <Button href="/book" variant="primary">Book an intro call</Button>
+          <a class="hero-link" href="/work">See selected work</a>
+        </div>
+        <div class="hero-facts">
+          {facts.map(([label, value]) => (
+            <div class="fact">
+              <b>{label}</b>
+              <span>{value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Ownership -->
+    <section class="owner animate-rise" aria-labelledby="ownership-title">
+      <div class="owner-head">
+        <h2 id="ownership-title">How ownership works</h2>
+        <span class="pill-yours">Yours</span>
+      </div>
+      <div class="owner-grid">
+        <div class="owner-you"><b>YOU</b></div>
+        {ownership.map(([label, detail]) => (
+          <div class="owner-cell">
+            <b>{label}</b>
+            <span>{detail}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section class="work" aria-labelledby="work-title">
+      <div class="work-head">
+        <h2 id="work-title">Selected work</h2>
+        <a class="work-all" href="/work">All projects <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="work-list">
+        {projects.map((project, index) => (
+          <ProjectCard
+            index={index + 1}
+            featured={index === 0}
+            name={project.data.client}
+            tagline={project.data.tagline}
+            title={project.data.title}
+            link={`/work/${project.slug}`}
+            category={formatCategory(project.data.category)}
+            image={project.data.image}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Footprint -->
+    <section class="eco" aria-labelledby="eco-title">
+      <div class="eco-copy">
+        <span class="label">Footprint</span>
+        <h2 id="eco-title">Light on the web.</h2>
+        <p>
+          Plain, pre-built pages. One self-hosted typeface, compressed images and only the
+          JavaScript a task actually needs — fewer bytes sent and less server work on every visit.
+          Hosting still uses energy; the aim is simply to keep the load small.
+        </p>
+      </div>
+      <a class="text-link eco-link" href="/approach#footprint">
+        How I keep sites lean <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+
+    <!-- CTA -->
+    <section class="home-cta">
+      <CtaPanel
+        title="Have a project in mind?"
+        body="Fixed scope, fixed price, and you keep the keys."
+        primaryLabel="Book an intro call"
+        primaryHref="/book"
+      />
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .hero {
+    background: var(--linen-dark);
+    color: var(--linen-dark-fg);
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    align-items: end;
+    padding-block: 34px 38px;
+  }
+
+  @media (min-width: 900px) {
+    .hero-inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding-block: 50px 54px;
+    }
+
+    .hero-copy {
+      grid-column: span 7;
+    }
+
+    .hero-side {
+      grid-column: span 5;
+      padding-bottom: 6px;
+    }
+  }
+
+  .hero .eyebrow {
+    color: var(--linen-dark-soft);
+  }
+
+  .hero .eyebrow::before {
+    background: #ff7a5c;
+  }
+
+  .hero h1 {
+    margin-top: 20px;
+    font-size: clamp(2.8rem, 12.5vw, 5.5rem);
+    color: var(--linen-dark-fg);
+  }
+
+  @media (min-width: 900px) {
+    .hero h1 {
+      font-size: clamp(3.2rem, 7.4vw, 6.125rem);
+    }
+  }
+
+  .hero-forever {
+    display: inline-block;
+    margin: 0.1em 0 0 -0.04em;
+    padding: 0.02em 0.23em 0.1em 0.18em;
+    border-radius: 0.24em;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .hero-lede {
+    max-width: 30rem;
+    margin: 0 0 24px;
+    font-size: 1.09rem;
+    line-height: 1.56;
+    color: #e4dbcc;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+    margin-bottom: 30px;
+  }
+
+  .hero-link {
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid var(--linen-dark-fg);
+    font-size: 14.5px;
+    font-weight: 580;
+    line-height: 1.3;
+    color: var(--linen-dark-fg);
+    text-decoration: none;
+  }
+
+  .hero-link:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .hero-facts {
+    border-top: 1px solid var(--linen-dark-hair);
+  }
+
+  .fact {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--linen-dark-hair);
+    font-size: 13.5px;
+  }
+
+  .fact b {
+    font-size: 12px;
+    font-weight: 640;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--linen-dark-soft);
+  }
+
+  .fact span {
+    color: #e9e1d3;
+  }
+
+  /* Ownership panel */
+  .owner {
+    margin-top: 30px;
+    padding: 22px 22px 24px;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-card);
+    background: var(--card);
+  }
+
+  @media (min-width: 768px) {
+    .owner {
+      margin-top: 38px;
+      padding: 24px 28px 26px;
+    }
+  }
+
+  .owner-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 16px;
+  }
+
+  .owner-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .owner-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-you {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .owner-you b {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: var(--invert-bg);
+    color: var(--invert-fg);
+    font-size: 11.5px;
+    font-weight: 680;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+  }
+
+  .owner-cell {
+    padding: 12px 0;
+    border-top: 1px solid var(--hair);
+  }
+
+  .owner-cell b {
+    display: block;
+    font-size: 14px;
+    font-weight: 660;
+    letter-spacing: -0.005em;
+    line-height: 1.35;
+  }
+
+  .owner-cell span {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: var(--muted);
+  }
+
+  @media (min-width: 820px) {
+    .owner-grid {
+      grid-template-columns: 110px repeat(4, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    .owner-you {
+      justify-content: center;
+      padding: 0 14px 0 0;
+    }
+
+    .owner-cell {
+      padding: 4px 18px;
+      border-top: 0;
+      border-left: 1px solid var(--hair);
+    }
+  }
+
+  /* Work */
+  .work {
+    padding-top: 36px;
+  }
+
+  .work-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .work-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .work-all {
+    font-size: 13.5px;
+    font-weight: 560;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .work-all:hover {
+    color: var(--accent-strong);
+  }
+
+  .work-list {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  /* Footprint */
+  .eco {
+    display: grid;
+    gap: 18px;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--hair);
+  }
+
+  @media (min-width: 768px) {
+    .eco {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 40px;
+      margin-top: 44px;
+      padding-top: 34px;
+    }
+  }
+
+  .eco h2 {
+    margin-top: 8px;
+    font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .eco p {
+    margin-top: 12px;
+    max-width: 40rem;
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .eco-link {
+    justify-self: start;
+    white-space: nowrap;
+  }
+
+  .home-cta {
+    padding: 28px 0 56px;
+  }
+
+  @media (min-width: 768px) {
+    .home-cta {
+      padding: 22px 0 72px;
+    }
+  }
+</style>

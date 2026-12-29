@@ -1,0 +1,45 @@
+# Build output
+/dist/
+/.astro/
+/.netlify/
+
+# Dependencies
+/node_modules
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+tmp
+*.tsbuildinfo
+next-env.d.ts
+
+# Local scratch files (not part of the site)
+/astrojs-compiler-*.tgz
+/test-*.mjs
+/_test_*.mjs
+/_fix_test.mjs
+/tmp_cap*.js
+/repro-*.mjs
+/trace-build.mjs
+/verify-collections.mjs
+/compile-test.mjs
+/esb-test*.mjs
+/find-mangleable.cjs
+/src-check.js
+/check-astro.sh
+/fix-astro.sh
+/scripts/
+/.vite.config.js

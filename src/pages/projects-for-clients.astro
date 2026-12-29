@@ -1,0 +1,182 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+
+const site = await import("../data/site.json").then((m) => m.default);
+const endpoint = site.forms.intakeEndpoint;
+const email = site.contact.email;
+---
+
+<Layout
+  title="Projects for Clients — Tell Me About Your Website"
+  description="Tell me about your project. A short intake form to help me understand what you need and give you a useful first reply."
+>
+  <PageHead
+    eyebrow="For clients"
+    title="Tell me about your project."
+    lede="A few questions to help me understand what you need. There are no wrong answers — the more context you share, the more useful my first reply will be."
+  />
+
+  <section class="pb-16 pt-2 md:pb-24 md:pt-4">
+    <div class="container grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
+      <form
+        id="intake-form"
+        class="card space-y-6"
+        method="post"
+        action={endpoint || undefined}
+        data-form-endpoint={endpoint}
+        data-fallback-email={email}
+      >
+        <input type="hidden" name="_subject" value="New project brief — mattbloem" />
+        <input type="text" name="_gotcha" value="" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form-head">
+          <span class="num" aria-hidden="true">01</span>
+          <h2>Project brief</h2>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="form-label" for="intake-name">Your name</label>
+            <input class="form-input" id="intake-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div>
+            <label class="form-label" for="intake-email">Email</label>
+            <input class="form-input" id="intake-email" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="form-label" for="intake-business">Business or project name <span class="normal-case tracking-normal">(optional)</span></label>
+            <input class="form-input" id="intake-business" name="business" type="text" autocomplete="organization" />
+          </div>
+          <div>
+            <label class="form-label" for="intake-url">Current website <span class="normal-case tracking-normal">(optional)</span></label>
+            <input class="form-input" id="intake-url" name="current_url" type="url" placeholder="https://" />
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="form-label" for="intake-type">What do you need?</label>
+            <select class="form-input" id="intake-type" name="project_type" required>
+              <option value="">Choose one…</option>
+              <option value="ecommerce">Ecommerce shop</option>
+              <option value="blog">Blog or content site</option>
+              <option value="full-build">Full custom build</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="intake-timeline">Timeline</label>
+            <select class="form-input" id="intake-timeline" name="timeline" required>
+              <option value="">Choose one…</option>
+              <option value="asap">As soon as possible</option>
+              <option value="1-3-months">1–3 months</option>
+              <option value="3-6-months">3–6 months</option>
+              <option value="exploring">Just exploring</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label" for="intake-budget">Budget range <span class="normal-case tracking-normal">(optional, ZAR)</span></label>
+          <select class="form-input" id="intake-budget" name="budget">
+            <option value="">Prefer not to say</option>
+            <option value="under-15k">Under R15,000</option>
+            <option value="15k-30k">R15,000 – R30,000</option>
+            <option value="30k-60k">R30,000 – R60,000</option>
+            <option value="60k-plus">R60,000+</option>
+            <option value="not-sure">Not sure yet</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label" for="intake-message">What are you building?</label>
+          <textarea
+            class="form-input"
+            id="intake-message"
+            name="message"
+            rows="7"
+            placeholder="Tell me about your business, what the site needs to do, and anything that's getting in the way."
+            required></textarea>
+        </div>
+
+        <div class="flex items-start gap-3 border-t border-[var(--hair)] pt-5">
+          <input class="form-check mt-1 h-4 w-4" id="intake-consent" name="consent" type="checkbox" value="yes" required />
+          <label class="text-sm leading-relaxed text-[var(--muted)]" for="intake-consent">
+            I'm happy to be contacted about this enquiry. My details won't be sold or used for marketing.
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <button type="submit" class="btn btn-primary">Send project brief</button>
+          <p class="note">Typical reply within 2 working days.</p>
+        </div>
+
+        <p id="intake-form-status" class="status-note" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <aside class="flex flex-col gap-4">
+        <div class="card">
+          <span class="eyebrow">What happens next</span>
+          <ol class="mt-5">
+            <li class="next-step">
+              <span class="num" aria-hidden="true">01</span>
+              <span>I read your brief and reply with questions or a time to talk.</span>
+            </li>
+            <li class="next-step">
+              <span class="num" aria-hidden="true">02</span>
+              <span>We have a short call to make sure we're a good fit.</span>
+            </li>
+            <li class="next-step">
+              <span class="num" aria-hidden="true">03</span>
+              <span>You get a written scope and fixed price before anything starts.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2 class="aside-h2">Not ready for a form?</h2>
+          <p class="aside-p">That's fine — send a short email or book a quick call instead.</p>
+          <div class="mt-5 flex flex-col items-start gap-4">
+            <a href={`mailto:${email}`} class="aside-email !mt-0 text-sm">{email}</a>
+            <a href="/book" class="btn btn-secondary">Book a call</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .next-step {
+    display: flex;
+    gap: 0.85rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--hair);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .next-step:first-child {
+    padding-top: 0.15rem;
+    border-top: 0;
+  }
+</style>
+
+<script>
+  const form = document.getElementById("intake-form") as HTMLFormElement | null;
+  const status = document.getElementById("intake-form-status");
+
+  if (form && status && !form.dataset.formEndpoint) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = form.dataset.fallbackEmail ?? "";
+      status.hidden = false;
+      status.textContent = `This form isn't connected to a backend yet. Please email ${email} with your brief instead.`;
+    });
+  }
+</script>

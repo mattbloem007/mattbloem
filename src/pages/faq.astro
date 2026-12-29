@@ -1,0 +1,189 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+import { absoluteUrl, breadcrumbList } from "../utils/seo";
+
+const faqs = [
+  {
+    q: "What does \"self-hosted\" actually mean?",
+    a: "The site is made of files you own that run on hosting you control — your own server or a host you choose. You can move it whenever you like, and nothing about the site depends on a proprietary builder.",
+  },
+  {
+    q: "Will I be able to update the site myself?",
+    a: "Yes. Every build includes a plain-language handover doc and a walkthrough so you can edit content, manage hosting, and publish changes yourself. If you'd rather not touch it, optional support is available.",
+  },
+  {
+    q: "Do I have to pay a monthly fee?",
+    a: "Not to me. You pay once for the build, and the only ongoing costs are your domain and hosting, paid directly to your provider. Optional support or maintenance is separate and entirely up to you.",
+  },
+  {
+    q: "How much does a website cost?",
+    a: "After a short scope call you get a fixed price in writing. The pricing page shows indicative packages in ZAR, and you can pay once or spread the cost over 3, 6, or 12 monthly instalments.",
+  },
+  {
+    q: "How long does a build take?",
+    a: "It depends on the scope. A straightforward site or blog can be a few weeks; an ecommerce shop or full custom build takes longer. We agree a timeline in the written scope before any work begins.",
+  },
+  {
+    q: "Can you move my existing website?",
+    a: "Usually, yes. I can migrate content and structure from most platforms. The effort depends on what you're moving from and how much content there is — we'll talk it through during the scope call.",
+  },
+  {
+    q: "How do you handle analytics?",
+    a: "Pages ship without advertising or third-party tracking scripts. If you want to understand your traffic, I can set up a privacy-respecting analytics tool that you host yourself, so the data stays in your hands.",
+  },
+  {
+    q: "What's the environmental footprint of a site you build?",
+    a: "It's kept as small as the work allows. I choose static-first tools like Astro because they output pre-built HTML and CSS with little JavaScript, and I keep the rest light too: one self-hosted typeface, images compressed and served as WebP, and scripts only where a task needs one. Simple tools also mean the site can stay on modest hosting for years. Hosting still uses electricity, so I won't call any website footprint-free — but a light, static build does ask less of the network and the server on every visit.",
+  },
+  {
+    q: "What happens after handover?",
+    a: "You keep the code, content, hosting access, and documentation. If you want help later, I offer hourly support or a retainer for updates, backups, and security patches.",
+  },
+];
+
+const seo = {
+  title: "FAQ — Self-Hosted Websites, Ownership & Pricing | Matthew Bloemetje",
+  description:
+    "Answers to common questions about self-hosted websites, ownership, pricing, timelines, analytics, and support.",
+};
+
+const faqSchema = [
+  {
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl("/faq/")}#faq`,
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+  breadcrumbList([
+    { name: "Home", path: "/" },
+    { name: "FAQ", path: "/faq/" },
+  ]),
+];
+---
+
+<Layout title={seo.title} description={seo.description} schema={faqSchema}>
+
+  <PageHead
+    eyebrow="FAQ"
+    title="Questions, answered."
+    lede="The things people usually ask before we start. If yours isn't here, just get in touch."
+  />
+
+  <section class="pb-16 pt-2 md:pb-24 md:pt-4">
+    <div class="container max-w-4xl">
+      <div class="card faq-card">
+        {faqs.map((item, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary class="faq-summary">
+              <span class="num flex-none" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span class="faq-question">{item.q}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">{item.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="card mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-[1.2rem] font-[660] tracking-[-0.02em] text-[var(--heading)]">
+          Still have a question?
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/contact" class="btn btn-primary">Ask a question</a>
+          <a href="/book" class="btn btn-secondary">Book a call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .faq-card {
+    padding: 0.25rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .faq-card {
+      padding: 0.5rem 2rem;
+    }
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--hair);
+  }
+
+  .faq-item:first-child {
+    border-top: 0;
+  }
+
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.2rem 0;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question {
+    flex: 1;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--heading);
+    transition: color 180ms ease;
+  }
+
+  .faq-icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text);
+    transition:
+      transform 200ms ease,
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    border-color: var(--invert-hair);
+    background: var(--invert-bg);
+    color: var(--invert-fg);
+  }
+
+  .faq-item[open] .faq-question {
+    color: var(--accent-strong);
+  }
+
+  .faq-answer {
+    padding: 0 2.2rem 1.35rem 2.8rem;
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 640px) {
+    .faq-answer {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+</style>

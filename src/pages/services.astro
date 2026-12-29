@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import { getCollection } from "astro:content";
+import { STUDIO_ID, absoluteUrl, breadcrumbList } from "../utils/seo";
+
+const services = (await getCollection("services")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const seo = {
+  title: "Services — Self-Hosted Website Design & Builds | Matthew Bloemetje",
+  description:
+    "Self-hosted website design, ecommerce, blogs and full builds — one-time, fixed-price and yours to keep. Based in South Africa, working worldwide.",
+};
+
+const serviceSchema = [
+  {
+    "@type": "Service",
+    "@id": `${absoluteUrl("/services/")}#service`,
+    name: "Self-hosted website design and build",
+    serviceType: "Website design and development",
+    description: seo.description,
+    provider: { "@id": STUDIO_ID },
+    areaServed: "Worldwide",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Web design and build services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.data.title,
+          description: service.data.description,
+        },
+      })),
+    },
+  },
+  breadcrumbList([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+  ]),
+];
+---
+
+<Layout title={seo.title} description={seo.description} schema={serviceSchema}>
+  <PageHead
+    eyebrow="Services"
+    title="How I can help."
+    lede="Every site I build is designed to be yours: fast, lightweight and straightforward to run. Pick the piece you need — or start with a conversation and we'll shape the right scope together."
+  />
+
+  <section class="pb-10 md:pb-14">
+    <div class="container">
+      <ol class="card service-list">
+        {services.map((service, index) => (
+          <li class="service-row">
+            <span class="num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <h2>{service.data.title}</h2>
+            <p>{service.data.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pb-16 pt-4 md:pb-24">
+    <div class="container">
+      <CtaPanel
+        eyebrow="Not sure what you need?"
+        title="Start with a conversation."
+        body="Tell me what you're building and what's getting in the way. I'll give you a plain-language scope and a fixed price before any work starts."
+        primaryLabel="Book a call"
+        primaryHref="/book"
+        secondaryLabel="See pricing"
+        secondaryHref="/pricing"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .service-list {
+    margin: 0;
+    padding: 0.5rem 1.25rem;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .service-list {
+      padding: 0.75rem 2.25rem;
+    }
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 14px;
+    align-items: center;
+    padding: 1.35rem 0;
+    border-top: 1px solid var(--hair);
+  }
+
+  .service-row:first-child {
+    border-top: 0;
+  }
+
+  .service-row h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 680;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .service-row p {
+    grid-column: 2;
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 820px) {
+    .service-row {
+      grid-template-columns: 32px minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: 14px 28px;
+      align-items: start;
+    }
+
+    .service-row p {
+      grid-column: 3;
+    }
+  }
+</style>

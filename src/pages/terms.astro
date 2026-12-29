@@ -1,0 +1,119 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+
+const site = await import("../data/site.json").then((m) => m.default);
+const email = site.contact.email;
+---
+
+<Layout
+  title="Terms of Service — Matthew Bloemetje"
+  description="Plain-language terms for working with Matthew Bloemetje: scope, payment, ownership, handover, and support."
+>
+  <PageHead
+    eyebrow="Legal"
+    title="Terms of Service"
+    lede="Plain-language terms for working together: clear scope, fixed price, handover, and optional support."
+  >
+    <p class="note mt-5">Last updated: December 2026</p>
+  </PageHead>
+
+  <section class="pb-16 pt-2 md:pb-24 md:pt-4">
+    <div class="container max-w-3xl">
+      <div class="card legal-body">
+        <div class="legal-section">
+          <h2>Overview</h2>
+          <p>
+            These plain-language terms cover the website design and development services I provide.
+            By engaging me for a project, you agree to the scope, price, and schedule set out in the
+            written project agreement for that project.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Quotes and payment</h2>
+          <ul>
+            <li>Every project starts with a written scope and fixed price agreed before work begins.</li>
+            <li>Payment is one-time, or by instalments (for example 3, 6, or 12 monthly payments) as agreed in writing.</li>
+            <li>Work outside the agreed scope is quoted separately before it is done.</li>
+            <li>Third-party costs such as domains, hosting, fonts, or payment-processing fees are paid by you directly unless agreed otherwise.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2>What I need from you</h2>
+          <p>
+            Timely feedback, accurate content, and access to any accounts needed for the build.
+            Delays in supplying these can shift the timeline. I'll always tell you when something
+            is needed.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Ownership and handover</h2>
+          <p>
+            Once the project is paid in full, you own the final website code, content, and design
+            deliverables created for you, along with a handover document. Open-source components
+            remain under their own licences. I may show the work in my portfolio unless we agree
+            otherwise.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Hosting and third-party services</h2>
+          <p>
+            Self-hosted sites rely on hosting and services you own and control. I help set them up
+            and hand over the keys, but I am not responsible for outages, changes, or fees from
+            third-party providers after handover.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Support and maintenance</h2>
+          <p>
+            Ongoing support is optional and separate from the build. It is available hourly or as a
+            retainer, agreed in writing, for updates, backups, security patches, and small changes.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Limitation of liability</h2>
+          <p>
+            I aim to deliver careful, high-quality work, but no website can be guaranteed to be
+            uninterrupted or free of every possible issue. To the extent permitted by law, my
+            liability is limited to the fees paid for the project giving rise to the claim, and I
+            am not liable for indirect or consequential losses such as lost profits or data.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Termination</h2>
+          <p>
+            Either of us may end an engagement in writing. You pay for work completed up to that
+            point, and I hand over work completed and paid for.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Changes</h2>
+          <p>
+            I may update these terms from time to time. The terms in your signed project agreement
+            take precedence for that project.
+          </p>
+        </div>
+      </div>
+
+      <div class="card mt-5">
+        <h2 class="text-[1.35rem] font-[680] tracking-[-0.02em]">Questions?</h2>
+        <p class="mt-2 text-[0.95rem] leading-[1.6] text-[var(--ink-soft)]">
+          Contact me at <a href={`mailto:${email}`} class="font-medium text-[var(--accent-strong)] underline underline-offset-4 break-words">{email}</a>.
+        </p>
+      </div>
+
+      <p class="note mt-8">
+        This is a plain-language starting point, not legal advice. Have it reviewed for your
+        jurisdiction before launching.
+      </p>
+    </div>
+  </section>
+</Layout>

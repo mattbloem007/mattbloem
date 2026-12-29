@@ -1,0 +1,248 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { absoluteUrl, breadcrumbList, PERSON_ID } from "../../utils/seo";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const {
+  title,
+  client,
+  tagline,
+  category,
+  stack,
+  live_url,
+  image,
+  excerpt,
+  problem,
+  outcome,
+  note,
+} = project.data;
+
+const categoryLabel = category.charAt(0).toUpperCase() + category.slice(1);
+const displayUrl = live_url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+const pageDescription = problem || excerpt;
+const pagePath = `/work/${project.slug}/`;
+const imageUrl = image ? absoluteUrl(image) : undefined;
+const schema = [
+  {
+    "@type": "CreativeWork",
+    "@id": `${absoluteUrl(pagePath)}#project`,
+    name: title,
+    headline: title,
+    description: pageDescription,
+    url: live_url,
+    ...(imageUrl ? { image: imageUrl } : {}),
+    creator: { "@id": PERSON_ID },
+    genre: `${categoryLabel} website`,
+    keywords: stack.join(", "),
+  },
+  breadcrumbList([
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work/" },
+    { name: title, path: pagePath },
+  ]),
+];
+---
+
+<Layout
+  title={`${title} — Matthew Bloemetje`}
+  description={excerpt}
+  image={image}
+  imageAlt={image ? `${title} — website screenshot` : undefined}
+  imageWidth={image ? 1600 : undefined}
+  imageHeight={image ? 1200 : undefined}
+  type="article"
+  schema={schema}
+>
+  <section class="pt-9 md:pt-12">
+    <div class="container animate-rise">
+      <a href="/work" class="back-link">
+        <span aria-hidden="true">&larr;</span> All work
+      </a>
+
+      <div class="mt-6 flex flex-wrap items-center gap-2.5">
+        <span class="eyebrow">{categoryLabel} &middot; {client}</span>
+        {tagline ? <span class="tag">{tagline}</span> : null}
+        {note ? <span class="tag">{note}</span> : null}
+      </div>
+
+      <h1 class="mt-5 max-w-4xl text-[clamp(2.5rem,5.8vw,4.75rem)]">{title}</h1>
+      <p class="mt-6 max-w-2xl text-[1.1rem] leading-[1.56] text-[var(--ink-soft)] md:text-[1.18rem]">
+        {excerpt}
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href={live_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-external"
+        >
+          Visit live site
+        </a>
+        <a href="/work" class="btn btn-secondary">All work</a>
+      </div>
+    </div>
+  </section>
+
+  {image ? (
+    <section class="pt-10 md:pt-14">
+      <div class="container">
+        <img
+          src={image}
+          alt={`${title} — website screenshot`}
+          width="1600"
+          height="1200"
+          loading="eager"
+          decoding="async"
+          class="case-shot"
+        />
+        <p class="note mt-4">Live site — {displayUrl}</p>
+      </div>
+    </section>
+  ) : null}
+
+  <section class="py-12 md:py-20">
+    <div class="container grid gap-12 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-16">
+      <div class="space-y-10">
+        {problem ? (
+          <div class="case-block">
+            <span class="label">The problem</span>
+            <p class="case-copy">{problem}</p>
+          </div>
+        ) : null}
+
+        {outcome ? (
+          <div class="case-block">
+            <span class="label">The outcome</span>
+            <p class="case-copy">{outcome}</p>
+          </div>
+        ) : null}
+
+        {project.body.trim() ? (
+          <div class="case-block">
+            <span class="label">Notes</span>
+            <div class="case-notes">
+              <Content />
+            </div>
+          </div>
+        ) : null}
+      </div>
+
+      <aside class="h-fit lg:sticky lg:top-28">
+        <div class="card">
+          <h2 class="case-details-title">Project details</h2>
+
+          <dl class="mt-5 space-y-4 text-[0.95rem]">
+            <div class="border-t border-[var(--hair)] pt-4">
+              <dt class="label">Client</dt>
+              <dd class="mt-1.5">{client}</dd>
+            </div>
+
+            <div class="border-t border-[var(--hair)] pt-4">
+              <dt class="label">Category</dt>
+              <dd class="mt-1.5">{categoryLabel}</dd>
+            </div>
+
+            <div class="border-t border-[var(--hair)] pt-4">
+              <dt class="label">Stack</dt>
+              <dd class="mt-2 flex flex-wrap gap-2">
+                {stack.map((item) => (
+                  <span class="tag">{item}</span>
+                ))}
+              </dd>
+            </div>
+
+            <div class="border-t border-[var(--hair)] pt-4">
+              <dt class="label">Live</dt>
+              <dd class="mt-1.5">
+                <a
+                  href={live_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="break-words font-medium text-[var(--accent-strong)] underline underline-offset-4"
+                >
+                  {displayUrl} <span aria-hidden="true">&nearr;</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 13.5px;
+    font-weight: 560;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--text);
+  }
+
+  .case-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-card);
+    background: var(--img-bg);
+  }
+
+  .case-block {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hair);
+  }
+
+  .case-copy {
+    margin-top: 1rem;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 450;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  .case-notes {
+    margin-top: 1rem;
+    max-width: 60ch;
+  }
+
+  .case-notes :global(p) {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .case-details-title {
+    font-size: 0.75rem;
+    font-weight: 620;
+    letter-spacing: 0.07em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>

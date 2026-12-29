@@ -1,0 +1,78 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+
+const quickLinks = [
+  { label: "Home", href: "/", note: "Back to the start" },
+  { label: "Work", href: "/work", note: "Selected projects" },
+  { label: "Services", href: "/services", note: "What I build" },
+  { label: "Contact", href: "/contact", note: "Start a project" },
+];
+---
+
+<Layout
+  title="Page Not Found — Matthew Bloemetje"
+  description="That page doesn't exist. Head back home or take a look at my work."
+  noindex
+>
+  <section class="py-16 md:py-24">
+    <div class="container grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div class="animate-rise">
+        <span class="eyebrow">Error 404</span>
+        <h1 class="not-found-title">
+          Page not<br /><span class="not-found-block">found.</span>
+        </h1>
+        <p class="mt-6 max-w-lg text-[1.08rem] leading-[1.6] text-[var(--ink-soft)]">
+          The page you're looking for doesn't exist or has moved. Let's get you back to
+          something useful.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href="/" variant="primary">Back home</Button>
+          <Button href="/work" variant="secondary">See my work</Button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label">Try one of these</span>
+        <ul class="mt-4">
+          {quickLinks.map((link) => (
+            <li class="border-b border-[var(--hair)] last:border-b-0">
+              <a
+                href={link.href}
+                class="group flex items-center justify-between gap-4 py-3.5 text-[var(--text)] hover:text-[var(--accent-strong)]"
+              >
+                <span>
+                  <span class="block text-[1.05rem] font-[640] tracking-[-0.01em]">{link.label}</span>
+                  <span class="mt-0.5 block text-[0.82rem] text-[var(--muted)]">{link.note}</span>
+                </span>
+                <span
+                  class="text-[var(--muted)] transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  &rarr;
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found-title {
+    margin-top: 20px;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+  }
+
+  .not-found-block {
+    display: inline-block;
+    margin-left: -0.04em;
+    padding: 0.02em 0.22em 0.1em 0.16em;
+    border: 1px solid var(--invert-hair);
+    border-radius: 0.24em;
+    background: var(--invert-bg);
+    color: var(--invert-fg);
+  }
+</style>

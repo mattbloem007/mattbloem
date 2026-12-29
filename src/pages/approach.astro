@@ -1,0 +1,257 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+
+const reasons = [
+  {
+    title: "You own the whole thing",
+    body: "The code, content, domain and hosting account are all in your name. You decide how the site grows, where it runs and who works on it.",
+  },
+  {
+    title: "One-time fixed price",
+    body: "You pay once for the build against a written scope. After that, the only running costs are your domain and hosting, paid directly to the providers you choose.",
+  },
+  {
+    title: "Privacy by default",
+    body: "Pages are built to respect their visitors. I don't add advertising or third-party tracking scripts; if you want to understand your traffic, I'll set up a privacy-respecting analytics tool that you host yourself.",
+  },
+];
+
+const stack = [
+  {
+    name: "Astro",
+    detail: "A static-first framework I choose because it outputs plain HTML and CSS with very little JavaScript. That keeps the site fast and accessible, and means fewer bytes and less processing on every visit.",
+  },
+  {
+    name: "Content in your repo",
+    detail: "Content lives as plain text files in your project, versioned and portable. There's no database server to keep running just to store or publish a page.",
+  },
+  {
+    name: "Portable hosting",
+    detail: "The build is a folder of static files, so it runs on your own server or any host you choose. Static hosting does less work per visit, and you're free to pick a provider whose energy approach you can check.",
+  },
+  {
+    name: "Open-source tools",
+    detail: "Boring, well-maintained building blocks you can inspect, keep and run without licence fees. Tools with a long track record mean fewer forced rebuilds and less waste over the years.",
+  },
+];
+
+const footprint = [
+  {
+    name: "Pre-built pages",
+    detail: "Pages are generated as HTML and CSS ahead of time, so a visit doesn't start a database or an application server to answer it.",
+  },
+  {
+    name: "One self-hosted typeface",
+    detail: "Archivo is served from the site itself, so there are no third-party font requests and nothing extra to download.",
+  },
+  {
+    name: "Compressed images",
+    detail: "Photos are resized, served as WebP and lazy-loaded below the fold, so visitors only fetch what they see.",
+  },
+  {
+    name: "Only the scripts needed",
+    detail: "Interactivity stays in small scripts that do one job, instead of a heavy framework running on every page.",
+  },
+];
+
+const steps = [
+  {
+    title: "Scope before build",
+    body: "We agree on a plain-language scope of work and a fixed price in writing before anything starts.",
+  },
+  {
+    title: "Build in the open",
+    body: "You see progress as it happens. Content stays in your repo and decisions are explained in plain language.",
+  },
+  {
+    title: "Handover & onboarding",
+    body: "You get the code, the hosting, and a plain-language handover doc plus a walkthrough so you can update things yourself.",
+  },
+  {
+    title: "Optional support",
+    body: "If you'd rather not touch it, I offer hourly support or a retainer for updates, backups, and security patches.",
+  },
+];
+
+const seo = {
+  title: "Approach — Self-Hosted Websites You Own | Matthew Bloemetje",
+  description:
+    "Why I build self-hosted websites you own — code, content and hosting — with plain scope, a fixed price, usable handover and a lighter web footprint.",
+};
+---
+
+<Layout title={seo.title} description={seo.description}>
+  <PageHead
+    eyebrow="Approach"
+    title="Sovereign by default."
+    lede="A website should be an asset you own outright. I build sites that belong to you — content, domain, hosting and code — so you can keep them, change them or move them whenever you like, without asking a platform's permission."
+  />
+
+  <section class="pb-12 md:pb-16">
+    <div class="container">
+      <div class="mb-8 max-w-2xl">
+        <span class="label">Why self-hosted</span>
+        <h2 class="section-h2">What ownership gives you.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {reasons.map((reason, index) => (
+          <article class="card">
+            <span class="num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{reason.title}</h3>
+            <p class="card-copy">{reason.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--hair)] py-12 md:py-16">
+    <div class="container grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+      <div>
+        <span class="label">The stack</span>
+        <h2 class="section-h2">Simple tools you can keep.</h2>
+        <p class="mt-4 max-w-md text-[0.98rem] leading-[1.65] text-[var(--ink-soft)]">
+          The stack is chosen so any competent developer — including a future you — can pick it up
+          and keep going. I pick tools that are simple to run and light on resources, so the site
+          stays easy to maintain and asks less of the machines that serve it.
+        </p>
+      </div>
+      <dl class="stack-grid">
+        {stack.map((item) => (
+          <div class="stack-row">
+            <dt>{item.name}</dt>
+            <dd>{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="footprint" class="border-t border-[var(--hair)] py-12 md:py-16">
+    <div class="container grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+      <div>
+        <span class="label">Ecological footprint</span>
+        <h2 class="section-h2">Light on the web.</h2>
+        <p class="mt-4 max-w-md text-[0.98rem] leading-[1.65] text-[var(--ink-soft)]">
+          A lighter site asks less of the network and the machine on every visit. I choose tools
+          the way I'd choose good physical ones: they do the job with less waste and they last.
+          These are the choices that keep the load down.
+        </p>
+      </div>
+      <div>
+        <dl class="stack-grid">
+          {footprint.map((item) => (
+            <div class="stack-row">
+              <dt>{item.name}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="footprint-note">
+          Hosting still uses electricity, and the hardware behind it has a real footprint. I
+          won't pretend a website is footprint-free, or quote a carbon figure I can't stand
+          behind. What I can do is keep the site lean, the tools simple and the whole thing
+          built to run on modest hosting and stay useful for years.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--hair)] py-12 md:py-16">
+    <div class="container">
+      <div class="mb-8 max-w-2xl">
+        <span class="label">Handover model</span>
+        <h2 class="section-h2">Yours to run from day one.</h2>
+      </div>
+      <ol class="grid gap-5 sm:grid-cols-2">
+        {steps.map((step, index) => (
+          <li class="card">
+            <span class="num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{step.title}</h3>
+            <p class="card-copy">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pb-16 pt-4 md:pb-24">
+    <div class="container">
+      <CtaPanel
+        title="Sound like the way you want to work?"
+        body="Tell me about your project and I'll walk you through what a site you own could look like for your situation."
+        primaryLabel="Book a call"
+        primaryHref="/book"
+        secondaryLabel="See my work"
+        secondaryHref="/work"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .section-h2 {
+    margin-top: 12px;
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .card h3 {
+    margin-top: 1.15rem;
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .card-copy {
+    margin-top: 0.7rem;
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 2.5rem;
+    margin: 0;
+  }
+
+  @media (min-width: 640px) {
+    .stack-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .stack-row {
+    padding: 1.25rem 0 1.35rem;
+    border-top: 1px solid var(--hair);
+  }
+
+  .stack-row dt {
+    font-size: 1.15rem;
+    font-weight: 660;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--heading);
+  }
+
+  .stack-row dd {
+    margin: 0.45rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .footprint-note {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hair);
+    max-width: 40rem;
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: var(--ink-soft);
+  }
+</style>

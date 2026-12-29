@@ -1,0 +1,58 @@
+/*
+ * Design tokens — "Swiss Sheet, soft" (s3b), raw linen edition.
+ * Raw linen is the site background; the hero is a dark linen band; cards are cut
+ * paper and panels are a deeper linen, separated by hairlines rather than shadows.
+ * Single theme by design — the canvas stays raw linen regardless of OS preference.
+ */
+:root {
+  /* Surfaces */
+  --bg: #ebe4d7;               /* raw linen — site background */
+  --surface: #ebe4d7;
+  --card: #f9f6ef;             /* cut paper — cards, forms, case details */
+  --img-bg: #ded5c4;
+
+  /* Ink */
+  --text: #12110f;
+  --heading: #12110f;
+  --ink-soft: #3e3b35;         /* secondary copy on linen and cards */
+  --muted: #655f55;            /* labels and captions, AA on linen + cards */
+
+  /* Signal */
+  --red: #e5350f;              /* dot / graphic accent */
+  --accent: #d9340f;           /* filled buttons — white text passes AA */
+  --accent-hover: #b8280a;
+  --accent-strong: #ad2509;    /* red text on linen, cards and panels, passes AA */
+  --on-accent: #ffffff;
+
+  /* Support */
+  --yellow: #ffd60a;
+  --on-yellow: #3d3300;
+  --hair: rgba(18, 17, 15, 0.14);
+  --hair-strong: rgba(18, 17, 15, 0.28);
+  --chip: rgba(18, 17, 15, 0.07);
+  --ring: #ad2509;
+
+  /* Linen tones.
+     --linen-light: deeper raw-linen panels (CTA, popular plan, pills, marks, 404)
+     --linen-dark:  the hero band */
+  --linen-light: #dfd7c6;
+  --linen-dark: #443b2f;
+  --linen-dark-fg: #f6f1e6;
+  --linen-dark-soft: #cfc5b4;
+  --linen-dark-hair: rgba(246, 241, 230, 0.2);
+
+  /* Inverted panels: CTA, YOU pill, popular plan, marks, 404 block */
+  --invert-bg: var(--linen-light);
+  --invert-fg: #12110f;
+  --invert-muted: #564f44;
+  --invert-hair: rgba(18, 17, 15, 0.22);
+  --invert-chip: rgba(18, 17, 15, 0.08);
+
+  --radius-pill: 999px;
+  --radius-sm: 14px;
+  --radius-img: 24px;
+  --radius-card: 28px;
+  --radius-panel: 32px;
+
+  --font-sans: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

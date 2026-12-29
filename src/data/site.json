@@ -1,0 +1,51 @@
+{
+  "brand": {
+    "name": "Matthew Bloemetje",
+    "tag": "Sovereign Web Studio",
+    "blurb": "I build fast, self-hosted websites you own outright — your domain, your content, your code. One-time builds, designed to be light on the web and easy to keep."
+  },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Work", "href": "/work" },
+    { "label": "Services", "href": "/services" },
+    { "label": "Approach", "href": "/approach" },
+    { "label": "Values", "href": "/values" },
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "Book", "href": "/book" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "sitemap": [
+    { "label": "Home", "path": "/" },
+    { "label": "Work", "path": "/work" },
+    { "label": "Services", "path": "/services" },
+    { "label": "Approach", "path": "/approach" },
+    { "label": "Values", "path": "/values" },
+    { "label": "Who I build for", "path": "/who-i-build-for" },
+    { "label": "Projects for clients", "path": "/projects-for-clients" },
+    { "label": "Pricing", "path": "/pricing" },
+    { "label": "FAQ", "path": "/faq" },
+    { "label": "Book a call", "path": "/book" },
+    { "label": "Contact", "path": "/contact" }
+  ],
+  "socials": [
+    { "handle": "github", "label": "GitHub", "url": "https://github.com/mattbloem007" },
+    { "handle": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/matthew-bloemetje-9b7928167/" }
+  ],
+  "legal": [
+    { "label": "Privacy", "path": "privacy", "url": "/privacy" },
+    { "label": "Terms", "path": "terms", "url": "/terms" }
+  ],
+  "contact": {
+    "email": "matthew.bloemetje@proton.me"
+  },
+  "booking": {
+    "calUrl": "https://cal.com/mattbloem/intro-call",
+    "meetUrl": ""
+  },
+  "forms": {
+    "contactEndpoint": "https://formspree.io/f/mbgywgzj",
+    "intakeEndpoint": "https://formspree.io/f/xqpbnpgb"
+  },
+  "url": "https://mattbloem.netlify.app",
+  "stack": "Astro"
+}

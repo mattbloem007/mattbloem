@@ -1,0 +1,30 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "ghost" | "light";
+  type?: "button" | "submit";
+  ariaLabel?: string;
+}
+
+const { href, variant = "primary", type = "button", ariaLabel } = Astro.props;
+
+// Render as <a> for links, <button> otherwise (semantic + accessible).
+const variantClass = {
+  primary: "btn btn-primary",
+  secondary: "btn btn-secondary",
+  ghost: "text-link",
+  light: "btn btn-light",
+}[variant];
+
+const classes = variantClass;
+---
+
+{href ? (
+  <a class={classes} href={href} aria-label={ariaLabel}>
+    <slot />
+  </a>
+) : (
+  <button class={classes} type={type} aria-label={ariaLabel}>
+    <slot />
+  </button>
+)}

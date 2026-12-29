@@ -1,0 +1,116 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+
+const goodFit = [
+  "You run a small shop, studio, or content business and want a site that's truly yours.",
+  "You care about your visitors' privacy and want pages that respect it.",
+  "You want to update your own content and keep the site for the long run.",
+  "You value clear scope, fixed pricing, and plain-language explanations.",
+  "You're happy to own your hosting and domain — I'll help you set it up.",
+  "You'd like a site that's light on the web and built with simple tools.",
+];
+
+const notFit = [
+  "You need a huge marketplace or enterprise platform on day one.",
+  "You mainly need a cheap template and very little involvement.",
+  "Your model relies on advertising networks or selling visitor data.",
+  "You need 24/7 emergency support from a large agency.",
+];
+
+const seo = {
+  title: "Who I Build For — Website Clients & Fit | Matthew Bloemetje",
+  description:
+    "A plain-language look at who I work best with — and who might be better served elsewhere.",
+};
+---
+
+<Layout title={seo.title} description={seo.description}>
+  <PageHead
+    eyebrow="Who I build for"
+    title="A good fit, in plain language."
+    lede="I work best with small, values-driven businesses and independent people who want to own their corner of the web — and keep it light. Here's an honest look at whether we'd work well together."
+  />
+
+  <section class="pb-12 md:pb-16">
+    <div class="container grid gap-5 md:grid-cols-2">
+      <div class="card">
+        <span class="eyebrow">A good fit if…</span>
+        <ul class="mt-5">
+          {goodFit.map((item) => (
+            <li class="fit-item">
+              <span class="fit-mark" aria-hidden="true">+</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">Probably not a fit if…</span>
+        <ul class="mt-5">
+          {notFit.map((item) => (
+            <li class="fit-item fit-item--no">
+              <span class="fit-mark" aria-hidden="true">&minus;</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 pt-4 md:pb-24">
+    <div class="container">
+      <CtaPanel
+        title="Not sure if you fit?"
+        body="Send me a short note about what you're building and I'll tell you honestly whether I'm the right person for it — and point you somewhere else if I'm not."
+        primaryLabel="Get in touch"
+        primaryHref="/contact"
+        secondaryLabel="See services"
+        secondaryHref="/services"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .fit-item {
+    display: flex;
+    gap: 0.85rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--hair);
+    font-size: 0.97rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .fit-item:first-child {
+    padding-top: 0.25rem;
+    border-top: 0;
+  }
+
+  .fit-item--no {
+    color: var(--ink-soft);
+  }
+
+  .fit-mark {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--accent-strong);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1;
+  }
+
+  .fit-item--no .fit-mark {
+    color: var(--muted);
+  }
+</style>

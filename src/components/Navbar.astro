@@ -1,0 +1,102 @@
+---
+import "./Navbar.css";
+
+const site = await import("../data/site.json").then((m) => m.default);
+const pathname = Astro.url.pathname;
+const normalize = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+const isActive = (href: string) => {
+  const current = normalize(pathname);
+  const target = normalize(href);
+  return target === "/" ? current === "/" : current === target || current.startsWith(target + "/");
+};
+
+// Home and Contact already have their own entry points (brand + CTA pill).
+const primaryNav = site.nav.filter((item) => item.href !== "/" && item.href !== "/contact");
+---
+
+<header class="site-header sticky top-0 z-40">
+  <nav class="container nav-inner" aria-label="Main">
+    <a href="/" class="brand" aria-label={`${site.brand.name} — home`}>
+      <span class="brand-mark" aria-hidden="true">MB</span>
+      <span class="brand-name">{site.brand.name}</span>
+    </a>
+
+    <ul class="nav-links">
+      {primaryNav.map((item) => (
+        <li>
+          <a
+            class:list={["nav-link", isActive(item.href) && "is-active"]}
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="nav-actions">
+      <a class="nav-cta" href="/contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu hidden">
+    <ul class="container mobile-list">
+      {site.nav.map((item) => (
+        <li>
+          <a
+            class:list={["mobile-link", isActive(item.href) && "is-active"]}
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="container mobile-cta-wrap">
+      <a class="nav-cta mobile-cta" href="/contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const label = toggle?.querySelector(".nav-toggle-label");
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle("hidden", !open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (label) label.textContent = open ? "Close" : "Menu";
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(menu.classList.contains("hidden"));
+    });
+
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.classList.contains("hidden")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

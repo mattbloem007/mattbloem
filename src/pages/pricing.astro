@@ -1,0 +1,361 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+import Button from "../components/Button.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import {
+  packages,
+  instalments,
+  included,
+  formatZar as zar,
+} from "../data/pricing";
+import { STUDIO_ID, absoluteUrl, breadcrumbList } from "../utils/seo";
+
+const seo = {
+  title: "Pricing — One-Time Website Pricing in ZAR | Matthew Bloemetje",
+  description:
+    "Clear one-time website pricing in ZAR: self-hosted websites, ecommerce shops and full builds. Pay once or spread the cost over 3, 6 or 12 months.",
+};
+
+const schema = [
+  {
+    "@type": "OfferCatalog",
+    "@id": `${absoluteUrl("/pricing/")}#packages`,
+    name: "One-time website packages",
+    itemListElement: packages.map((pkg) => ({
+      "@type": "Offer",
+      name: pkg.name,
+      description: pkg.tagline,
+      priceCurrency: "ZAR",
+      ...(pkg.from
+        ? {
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: pkg.price,
+              priceCurrency: "ZAR",
+            },
+          }
+        : { price: pkg.price }),
+      url: absoluteUrl("/pricing/"),
+      itemOffered: {
+        "@type": "Service",
+        name: `${pkg.name} website build`,
+        provider: { "@id": STUDIO_ID },
+      },
+    })),
+  },
+  breadcrumbList([
+    { name: "Home", path: "/" },
+    { name: "Pricing", path: "/pricing/" },
+  ]),
+];
+---
+
+<Layout title={seo.title} description={seo.description} schema={schema}>
+  <PageHead
+    eyebrow="Pricing"
+    title="Clear prices. Yours outright."
+    lede="One-time builds with fixed pricing agreed in writing before work starts. Pay once, or spread the cost over 3, 6, or 12 monthly instalments."
+  >
+    <p class="note mt-5">
+      All prices in ZAR &middot; Indicative — your final quote is fixed after a scope call
+    </p>
+  </PageHead>
+
+  <section class="pb-12 md:pb-16">
+    <div class="container">
+      <div class="grid gap-5 lg:grid-cols-3">
+        {packages.map((pkg, index) => (
+          <article
+            class:list={[
+              "price-card flex flex-col",
+              pkg.popular && "price-card--popular",
+            ]}
+          >
+            <div class="flex items-center justify-between gap-4">
+              <span class="num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              {pkg.popular ? (
+                <span class="pill-yours">Most popular</span>
+              ) : (
+                <span class="label">Package</span>
+              )}
+            </div>
+
+            <h2 class="price-name">{pkg.name}</h2>
+            <p class="price-tagline">{pkg.tagline}</p>
+
+            <p class="price-amount">
+              {pkg.from ? <span class="price-from">From</span> : null}
+              <span class="price-figure">{zar(pkg.price)}</span>
+            </p>
+            <p class="note price-meta">One-time build &middot; or 3 / 6 / 12 instalments</p>
+
+            <ul class="price-features">
+              {pkg.features.map((feature) => (
+                <li>
+                  <span class="price-plus" aria-hidden="true">+</span>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-7">
+              <Button href="/book" variant={pkg.popular ? "primary" : "secondary"}>
+                Book a scope call
+              </Button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--hair)] py-12 md:py-16">
+    <div class="container grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-16">
+      <div>
+        <span class="label">Payment plans</span>
+        <h2 class="section-h2 mt-3">Pay once, or spread it out.</h2>
+        <p class="mt-4 max-w-md text-[0.98rem] leading-[1.65] text-[var(--ink-soft)]">
+          Choose a single payment or split the build cost across 3, 6, or 12 monthly instalments.
+          We'll agree the schedule in writing before work begins.
+        </p>
+      </div>
+
+      <div class="table-card">
+        <div class="overflow-x-auto">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">One-time</th>
+                {instalments.map((months) => (
+                  <th scope="col">{months} months</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {packages.map((pkg) => (
+                <tr>
+                  <th scope="row">
+                    {pkg.name}
+                    {pkg.from ? <span> (from)</span> : null}
+                  </th>
+                  <td>{zar(pkg.price)}</td>
+                  {instalments.map((months) => (
+                    <td>{zar(Math.ceil(pkg.price / months))}/mo</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="note px-5 pb-5 pt-1 md:px-6">
+          Monthly figures are rounded up to the nearest rand and shown for illustration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--hair)] py-12 md:py-16">
+    <div class="container">
+      <span class="label">In every build</span>
+      <h2 class="section-h2 mt-3">What's always included.</h2>
+      <ul class="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        {included.map((item, index) => (
+          <li class="included-item">
+            <span class="num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-16 pt-4 md:pb-24">
+    <div class="container">
+      <CtaPanel
+        title="Not sure which package fits?"
+        body="Tell me what you're building and I'll recommend the smallest package that does the job — or quote something custom if none of them fit."
+        primaryLabel="Book a call"
+        primaryHref="/book"
+        secondaryLabel="Send a message"
+        secondaryHref="/contact"
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .price-card {
+    --plus: var(--accent-strong);
+    padding: 1.5rem;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-card);
+    background: var(--card);
+  }
+
+  @media (min-width: 768px) {
+    .price-card {
+      padding: 2rem;
+    }
+  }
+
+  .price-card--popular {
+    --plus: var(--invert-fg);
+    border-color: var(--invert-hair);
+    background: var(--invert-bg);
+    color: var(--invert-fg);
+    --heading: var(--invert-fg);
+    --text: var(--invert-fg);
+    --ink-soft: var(--invert-muted);
+    --muted: var(--invert-muted);
+    --hair: var(--invert-hair);
+    --chip: var(--invert-chip);
+  }
+
+  .price-name {
+    margin-top: 1.25rem;
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    color: inherit;
+  }
+
+  .price-tagline {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .price-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin-top: 1.6rem;
+  }
+
+  .price-from {
+    font-size: 0.75rem;
+    font-weight: 620;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .price-figure {
+    font-size: clamp(2.3rem, 4vw, 2.8rem);
+    font-weight: 740;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: var(--heading);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price-meta {
+    margin-top: 0.55rem;
+  }
+
+  .price-features {
+    flex: 1;
+    margin-top: 1.6rem;
+    padding: 0;
+    border-top: 1px solid var(--hair);
+    list-style: none;
+  }
+
+  .price-features li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.68rem 0;
+    border-bottom: 1px solid var(--hair);
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .price-plus {
+    flex: none;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.5;
+    color: var(--plus);
+  }
+
+  .section-h2 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .table-card {
+    overflow: hidden;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-card);
+    background: var(--card);
+  }
+
+  .plan-table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  .plan-table th,
+  .plan-table td {
+    padding: 1rem 1.25rem;
+  }
+
+  .plan-table thead th {
+    border-bottom: 1px solid var(--hair);
+    font-size: 0.72rem;
+    font-weight: 620;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .plan-table tbody tr {
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .plan-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .plan-table tbody th {
+    font-size: 0.95rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--heading);
+    white-space: nowrap;
+  }
+
+  .plan-table tbody th span {
+    font-size: 0.78rem;
+    font-weight: 450;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .plan-table td {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .included-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--hair);
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+</style>

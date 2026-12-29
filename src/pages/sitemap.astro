@@ -1,0 +1,143 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+import { getCollection } from "astro:content";
+
+const site = await import("../data/site.json").then((m) => m.default);
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Layout
+  title="Sitemap — Matthew Bloemetje"
+  description="Every page, case study and legal note on this site in one place."
+>
+  <PageHead
+    eyebrow="Sitemap"
+    title="Everything in one place."
+    lede="Every page, case study, and legal note on this site — in plain text."
+  />
+
+  <section class="pb-16 pt-2 md:pb-24 md:pt-4">
+    <div class="container">
+      <div class="grid gap-5 md:grid-cols-3">
+        <div class="card">
+          <div class="sitemap-head">
+            <h2>Pages</h2>
+            <span class="num" aria-hidden="true">{String(site.sitemap.length).padStart(2, "0")}</span>
+          </div>
+          <ul class="sitemap-list">
+            {site.sitemap.map((item) => (
+              <li>
+                <a href={item.path}>
+                  <span>{item.label}</span>
+                  <span class="sitemap-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="sitemap-head">
+            <h2>Case studies</h2>
+            <span class="num" aria-hidden="true">{String(projects.length).padStart(2, "0")}</span>
+          </div>
+          <ul class="sitemap-list">
+            {projects.map((project) => (
+              <li>
+                <a href={`/work/${project.slug}`}>
+                  <span>{project.data.client}</span>
+                  <span class="sitemap-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="sitemap-head">
+            <h2>Legal</h2>
+            <span class="num" aria-hidden="true">{String(site.legal.length + 1).padStart(2, "0")}</span>
+          </div>
+          <ul class="sitemap-list">
+            {site.legal.map((item) => (
+              <li>
+                <a href={item.url}>
+                  <span>{item.label}</span>
+                  <span class="sitemap-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="/sitemap">
+                <span>Sitemap</span>
+                <span class="sitemap-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sitemap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .sitemap-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 680;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .sitemap-list {
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sitemap-list li {
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .sitemap-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .sitemap-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.72rem 0;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .sitemap-list a:hover {
+    color: var(--accent-strong);
+  }
+
+  .sitemap-arrow {
+    font-size: 14px;
+    color: var(--muted);
+    transition: transform 180ms ease;
+  }
+
+  .sitemap-list a:hover .sitemap-arrow {
+    transform: translateX(3px);
+    color: var(--accent-strong);
+  }
+</style>

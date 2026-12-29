@@ -1,0 +1,119 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHead from "../components/PageHead.astro";
+
+const site = await import("../data/site.json").then((m) => m.default);
+const endpoint = site.forms.contactEndpoint;
+const email = site.contact.email;
+---
+
+<Layout
+  title="Contact — Self-Hosted Websites & Ecommerce | Matthew Bloemetje"
+  description="Get in touch about a self-hosted website, ecommerce build, or content site. Tell me what you're building."
+>
+  <PageHead
+    eyebrow="Contact"
+    title="Let's talk."
+    lede="Tell me a little about what you're building and what's getting in the way. I'll reply with a clear, plain-language next step."
+  />
+
+  <section class="pb-16 pt-2 md:pb-24 md:pt-4">
+    <div class="container grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
+      <form
+        id="contact-form"
+        class="card space-y-6"
+        method="post"
+        action={endpoint || undefined}
+        data-form-endpoint={endpoint}
+        data-fallback-email={email}
+      >
+        <input type="hidden" name="_subject" value="New contact enquiry — mattbloem" />
+        <input type="text" name="_gotcha" value="" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form-head">
+          <span class="num" aria-hidden="true">01</span>
+          <h2>Send a message</h2>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="form-label" for="contact-name">Name</label>
+            <input class="form-input" id="contact-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div>
+            <label class="form-label" for="contact-email">Email</label>
+            <input class="form-input" id="contact-email" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label" for="contact-subject">Subject <span class="normal-case tracking-normal">(optional)</span></label>
+          <input class="form-input" id="contact-subject" name="subject" type="text" />
+        </div>
+
+        <div>
+          <label class="form-label" for="contact-message">Message</label>
+          <textarea class="form-input" id="contact-message" name="message" rows="6" required></textarea>
+        </div>
+
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="note">Typical reply within 2 working days.</p>
+        </div>
+
+        <p id="contact-form-status" class="status-note" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <aside class="flex flex-col gap-4">
+        <div class="card">
+          <h2 class="aside-h2">Prefer email?</h2>
+          <p class="aside-p">Skip the form and write to me directly:</p>
+          <a href={`mailto:${email}`} class="aside-email">{email}</a>
+        </div>
+
+        <div class="card">
+          <h2 class="aside-h2">Book a call</h2>
+          <p class="aside-p">Want to talk it through face to face? Grab a time that suits you.</p>
+          <a href="/book" class="btn btn-secondary mt-5">Book a call</a>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Find me elsewhere</span>
+          <ul class="mt-4">
+            {site.socials.map((social) => (
+              <li class="border-b border-[var(--hair)] last:border-b-0">
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  class="social-link"
+                >
+                  <span>{social.label}</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p class="note px-1">
+          Your details are only used to reply to this enquiry.
+        </p>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("contact-form-status");
+
+  if (form && status && !form.dataset.formEndpoint) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = form.dataset.fallbackEmail ?? "";
+      status.hidden = false;
+      status.textContent = `This form isn't connected to a backend yet. Please email ${email} instead.`;
+    });
+  }
+</script>

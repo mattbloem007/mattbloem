@@ -4,7 +4,7 @@ Last updated: 2026-12-30
 
 ## Project
 - Path: `/home/gabe/Projects/matthewbloemetje`
-- Git: local repo initialised on `main` (2026-12-29); planned GitHub remote `https://github.com/mattbloem007/mattbloem`; deployment on Netlify site `mattbloem` → `https://mattbloem.netlify.app` (replaces old React portfolio at that subdomain)
+- Git: local repo on `main` (initialised 2026-12-29); remote `origin` = `https://github.com/mattbloem007/mattbloem.git` (public, `main` pushed 2026-12-30 via GitHub CLI as `mattbloem007`, `gh auth setup-git` configured); planned deployment on Netlify site `mattbloem` → `https://mattbloem.netlify.app` (replaces old React portfolio at that subdomain)
 - Stack: Astro 5 + `@astrojs/tailwind` + Tailwind 3, TypeScript, content collections
 - Site: portfolio / sovereign-web studio for Matthew Bloemetje (independent studio in South Africa, working worldwide)
 - Preview: `python3 -m http.server 8123 --bind 127.0.0.1 --directory dist` → `http://127.0.0.1:8123/`
@@ -68,7 +68,7 @@ All in `public/images/projects/`, 1600×1200 WebP, shown 4:3 on case studies and
 - **`public/og-image.png`**: 1200×630, 55 KB; raw linen card with MB tile, name/tagline, pill "Independent web studio — South Africa", headline "Websites you own. Forever." (red periods), sub "Self-hosted websites, built once and built to keep.", dark linen rounded block "Yours. / One-time fixed price", footer facts. Source HTML `/tmp/opencode/og/og.html` + script `/tmp/opencode/pw/og.mjs` (uses local Archivo woff2).
 - **Titles/descriptions** (keyword-led, body voice unchanged): Home "Matthew Bloemetje — Self-Hosted Websites You Own Forever"; Services "Services — Self-Hosted Website Design & Builds | …"; Approach "Approach — Self-Hosted Websites You Own | …"; Pricing "Pricing — One-Time Website Pricing in ZAR | …"; Work "Work — Self-Hosted Website Examples | …"; FAQ "FAQ — Self-Hosted Websites, Ownership & Pricing | …"; Values "Values — Ownership, Craft & a Lighter Web | …"; Who I Build For "Who I Build For — Website Clients & Fit | …"; Book "Book an Intro Call — Start Your Website | …"; Contact "Contact — Self-Hosted Websites & Ecommerce | …"; Projects for Clients "Projects for Clients — Tell Me About Your Website". Sitemap page description no longer mentions `.com`.
 - **Socials (`site.json`)**: GitHub `https://github.com/mattbloem007`, LinkedIn `https://www.linkedin.com/in/matthew-bloemetje-9b7928167/` (old Mastodon URL removed).
-- **Still needed from user (off-site/authority/content)**: Netlify + GitHub auth for first deploy; custom domain purchase + connect/redirect; confirm location/service area & legal entity details; social/profile URLs for `sameAs`; Google Business Profile + search console/Bing access + analytics choice; real case-study results/testimonials; client backlinks; content topics/expertise; budget for listings/PR. Full checklist in `todo.md`.
+- **Still needed from user (off-site/authority/content)**: Netlify auth for first deploy (GitHub pushed 2026-12-30); custom domain purchase + connect/redirect; confirm location/service area & legal entity details; social/profile URLs for `sameAs`; Google Business Profile + search console/Bing access + analytics choice; real case-study results/testimonials; client backlinks; content topics/expertise; budget for listings/PR. Full checklist in `todo.md`.
 
 ## Regional pricing (implemented 2026-12-30)
 

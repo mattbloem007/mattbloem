@@ -1,6 +1,6 @@
 # System State — Matthew Bloemetje site
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Project
 - Path: `/home/gabe/Projects/matthewbloemetje`
@@ -57,11 +57,11 @@ All in `public/images/projects/`, 1600×1200 WebP, shown 4:3 on case studies and
   - all pages: `WebSite`, `ProfessionalService` (name "Matthew Bloemetje — Sovereign Web Studio", email, founder, `PostalAddress` addressCountry ZA, `areaServed` Worldwide, knowsAbout, sameAs GitHub (`mattbloem007`) + LinkedIn (`matthew-bloemetje-9b7928167`)), `Person` (jobTitle "Web designer and developer"), `WebPage`
   - `/faq/`: `FAQPage` + `BreadcrumbList`
   - `/services/`: `Service` + `OfferCatalog` (6 services) + `BreadcrumbList`
-  - `/pricing/`: `OfferCatalog` (Launch R12,500, Commerce R24,000, Full build from R40,000, ZAR; Full build uses `priceSpecification.minPrice`) + `BreadcrumbList`
+  - `/pricing/`: `OfferCatalog` with 12 `Offer`s (3 packages × 4 regions: ZAR, USD, GBP, EUR), each with `priceSpecification` min/max range, + `BreadcrumbList`
   - `/work/`: `CollectionPage` + `ItemList` (6 projects) + `BreadcrumbList`
   - `/work/<slug>/`: `CreativeWork` (live URL, image, creator, genre, stack keywords) + `BreadcrumbList`; `og:type=article`; meta description uses `excerpt`; share image = project screenshot 1600×1200
   - `/404`: `noindex`, no canonical
-- **`src/data/pricing.ts`**: single source for pricing copy — `PricingPackage`, `formatZar`, `instalments`, `packages`, `included`. Imported by `pricing.astro` (as `formatZar as zar`), schema, `llms.txt`.
+- **`src/data/pricing.ts`**: single source for pricing copy — regional ranges, `regions`, `regionForCountry()`, `parseRegionId()`, `formatMoney()`, `formatRange()`, `monthlyInstalment()`, `instalments`, `packages`, `included`, `budgetOptionsByRegion`. Imported by `pricing.astro`, the pricing schema, `llms.txt`, and `/projects-for-clients/` budget selector.
 - **`src/pages/robots.txt.ts`**: generated `/robots.txt` (`User-agent: * Allow: /`, comment welcoming search + AI assistants, `Sitemap`). `public/robots.txt` deleted — do not re-add.
 - **`src/pages/llms.txt.ts`**: generated `/llms.txt` (key facts, services, packages, 6 projects with live + case-study URLs, key pages, contact). Emerging convention, not a ranking factor; keep truthful.
 - **`src/pages/sitemap.xml.ts`**: unchanged behaviour, 20 URLs, uses `site.url`.
@@ -69,6 +69,21 @@ All in `public/images/projects/`, 1600×1200 WebP, shown 4:3 on case studies and
 - **Titles/descriptions** (keyword-led, body voice unchanged): Home "Matthew Bloemetje — Self-Hosted Websites You Own Forever"; Services "Services — Self-Hosted Website Design & Builds | …"; Approach "Approach — Self-Hosted Websites You Own | …"; Pricing "Pricing — One-Time Website Pricing in ZAR | …"; Work "Work — Self-Hosted Website Examples | …"; FAQ "FAQ — Self-Hosted Websites, Ownership & Pricing | …"; Values "Values — Ownership, Craft & a Lighter Web | …"; Who I Build For "Who I Build For — Website Clients & Fit | …"; Book "Book an Intro Call — Start Your Website | …"; Contact "Contact — Self-Hosted Websites & Ecommerce | …"; Projects for Clients "Projects for Clients — Tell Me About Your Website". Sitemap page description no longer mentions `.com`.
 - **Socials (`site.json`)**: GitHub `https://github.com/mattbloem007`, LinkedIn `https://www.linkedin.com/in/matthew-bloemetje-9b7928167/` (old Mastodon URL removed).
 - **Still needed from user (off-site/authority/content)**: Netlify + GitHub auth for first deploy; custom domain purchase + connect/redirect; confirm location/service area & legal entity details; social/profile URLs for `sameAs`; Google Business Profile + search console/Bing access + analytics choice; real case-study results/testimonials; client backlinks; content topics/expertise; budget for listings/PR. Full checklist in `todo.md`.
+
+## Regional pricing (implemented 2026-12-30)
+
+- **Approach**: visitors in US/UK/EU get local-market price ranges in USD/GBP/EUR; all other countries incl. South Africa get ZAR. Prices are set per market from 2026 freelance benchmarks, not FX conversions. Each package shows a "From" price plus a "Typical range"; final quote is fixed in writing after a scope call.
+- **Ranges** (`src/data/pricing.ts`):
+  - Launch — ZA R12,500–R16,500 · US $1,900–$2,600 · UK £1,500–£2,000 · EU €1,750–€2,300
+  - Commerce — ZA R24,000–R32,000 · US $5,900–$8,000 · UK £4,600–£6,500 · EU €5,500–€7,500
+  - Full build — ZA R40,000–R75,000 · US $8,000–$14,000 · UK £6,500–£11,000 · EU €7,500–€12,500
+- **Geo endpoint**: `netlify/edge-functions/geo.js` at `/api/geo` (`config = { path: "/api/geo" }`); GET only (405 otherwise), returns `{ country: "US" | ... | null }` from Netlify `context.geo.country.code`, uppercase ISO alpha-2 validated, headers `private, no-store, max-age=0`, `nosniff`. No third-party API, no IP storage/cookies. Verified via `netlify dev` (real edge invocation) and direct unit assertions.
+- **Mapping**: `US` → `us`; `GB`/`UK` → `uk`; EU-27 member codes → `eu`; everything else → `za` (default, includes ZA, AU, CA, CH, NO, etc.).
+- **Pricing page UI**: region bar with current region label + currency + live note and four pill tabs (ZAR/USD/GBP/EUR) with `aria-pressed`; static HTML renders ZAR; inline script fetches `/api/geo` (3s timeout, no-store, credentials omit) and applies detected region. Manual switch saves to `localStorage` (`mb-pricing-region`) and sets `?region=us|uk|eu|za` (aliases accepted, `za` clears param). Precedence: query param > saved local choice > geo > default ZAR. Geo detection never writes storage. Geo failure/timeout → ZAR with "Showing default ZAR pricing" note. Price cards (`data-price-entry`, `data-price-range`) and instalment table cells (`data-plan-monthly`) update across the page (table is outside the root container — updatePrices queries `document`).
+- **Intake form**: `/projects-for-clients/` budget dropdown swaps options to the region (prefixed currency values, e.g. `USD $2,000 - $5,000`), follows stored/query/geo; user interaction wins over late geo response.
+- **Copy/legal**: pricing lede/notes explain indicative ranges + fixed written quote; new "Good to know — What shapes the final quote." cards (fixed in writing, third-party costs, optional support); FAQ pricing answer updated; `/privacy/` discloses approximate-country lookup via own hosting provider + localStorage; `/llms.txt` lists all regional ranges and "set per market, not converted"; README has "Regional pricing (geo lookup)" section.
+- **Tests**: `npm run check` 0 errors; `npm run build` 21 pages; geo unit tests + pricing data tests; Playwright suite `/tmp/opencode/pw/test-regional-pricing.mjs` (run against `netlify dev` :8899 and static `dist` :8124 with mocked `/api/geo`) covering US/UK/EU/ZA/AU geos, failure & timeout fallbacks, no-JS ZAR, tabs, persistence, query override, alias/corrupt storage, late-geo race, mobile overflow, intake budget selector, schema 12 offers. Screenshots in `/tmp/opencode/regional-pricing/`.
+- **Pending**: deploy to Netlify so `/api/geo` runs in production (edge function auto-detected from `netlify/edge-functions/`); no netlify.toml change needed. Verify live with curl + browser; review prices with Matthew.
 
 ## What is implemented
 - **Pages**: `index`, `work/index`, `work/[slug]` (6 projects), `services`, `approach`, `values`, `who-i-build-for`, `projects-for-clients`, `pricing`, `faq`, `contact`, `book`, `sitemap` (HTML), `sitemap.xml.ts`, `robots.txt.ts`, `llms.txt.ts`, `404`, `privacy`, `terms`.

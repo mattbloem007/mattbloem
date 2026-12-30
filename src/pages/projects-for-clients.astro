@@ -1,6 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHead from "../components/PageHead.astro";
+import {
+  budgetOptionsByRegion,
+  defaultRegion,
+  regionById,
+} from "../data/pricing";
 
 const site = await import("../data/site.json").then((m) => m.default);
 const endpoint = site.forms.intakeEndpoint;
@@ -81,13 +86,12 @@ const email = site.contact.email;
         </div>
 
         <div>
-          <label class="form-label" for="intake-budget">Budget range <span class="normal-case tracking-normal">(optional, ZAR)</span></label>
-          <select class="form-input" id="intake-budget" name="budget">
+          <label class="form-label" for="intake-budget">Budget range <span class="normal-case tracking-normal">(optional, <span data-budget-currency>{regionById[defaultRegion].currency}</span>)</span></label>
+          <select class="form-input" id="intake-budget" name="budget" data-budget-select>
             <option value="">Prefer not to say</option>
-            <option value="under-15k">Under R15,000</option>
-            <option value="15k-30k">R15,000 – R30,000</option>
-            <option value="30k-60k">R30,000 – R60,000</option>
-            <option value="60k-plus">R60,000+</option>
+            {budgetOptionsByRegion[defaultRegion].map((option) => (
+              <option value={option.value}>{option.label}</option>
+            ))}
             <option value="not-sure">Not sure yet</option>
           </select>
         </div>
@@ -178,5 +182,95 @@ const email = site.contact.email;
       status.hidden = false;
       status.textContent = `This form isn't connected to a backend yet. Please email ${email} with your brief instead.`;
     });
+  }
+</script>
+
+<script>
+  import {
+    budgetOptionsByRegion,
+    isRegionId,
+    parseRegionId,
+    regionById,
+    regionForCountry,
+    type RegionId,
+  } from "../data/pricing";
+
+  const STORAGE_KEY = "mb-pricing-region";
+  const budgetSelect = document.querySelector<HTMLSelectElement>("[data-budget-select]");
+  const budgetCurrency = document.querySelector<HTMLElement>("[data-budget-currency]");
+
+  if (budgetSelect) {
+    let userTouched = false;
+    let geoRequest: AbortController | null = null;
+
+    const applyBudgetRegion = (regionId: RegionId) => {
+      if (userTouched) return;
+      const placeholder = budgetSelect.options[0]?.textContent ?? "Prefer not to say";
+
+      budgetSelect.replaceChildren();
+      budgetSelect.add(new Option(placeholder, ""));
+      for (const option of budgetOptionsByRegion[regionId]) {
+        budgetSelect.add(new Option(option.label, option.value));
+      }
+      budgetSelect.add(new Option("Not sure yet", "not-sure"));
+
+      if (budgetCurrency) budgetCurrency.textContent = regionById[regionId].currency;
+    };
+
+    budgetSelect.addEventListener("change", () => {
+      userTouched = true;
+      geoRequest?.abort();
+    });
+
+    const readStoredRegion = (): RegionId | null => {
+      try {
+        const stored = window.localStorage.getItem(STORAGE_KEY);
+        return isRegionId(stored) ? stored : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const detectBudgetRegion = async () => {
+      const controller = new AbortController();
+      geoRequest = controller;
+      const timeout = window.setTimeout(() => controller.abort(), 3000);
+
+      try {
+        const response = await fetch("/api/geo", {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          credentials: "omit",
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error(`geo_${response.status}`);
+
+        const data: unknown = await response.json();
+        if (userTouched) return;
+
+        const country =
+          typeof data === "object" &&
+          data !== null &&
+          "country" in data &&
+          typeof data.country === "string"
+            ? data.country
+            : null;
+
+        if (country) applyBudgetRegion(regionForCountry(country));
+      } catch {
+        // Keep the default ZAR budget list when the lookup is unavailable.
+      } finally {
+        window.clearTimeout(timeout);
+        if (geoRequest === controller) geoRequest = null;
+      }
+    };
+
+    const queryRegion = parseRegionId(new URLSearchParams(window.location.search).get("region"));
+    const storedRegion = readStoredRegion();
+
+    if (queryRegion) applyBudgetRegion(queryRegion);
+    else if (storedRegion) applyBudgetRegion(storedRegion);
+    else void detectBudgetRegion();
   }
 </script>

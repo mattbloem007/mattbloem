@@ -1,6 +1,6 @@
 # TODO — Matthew Bloemetje site
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Current status
 - [x] Style direction: **s3b "Swiss Sheet, soft"**, raw linen edition (dark linen hero band `#443b2f`, raw linen `#ebe4d7` canvas, cut-paper cards, single light theme)
@@ -9,6 +9,9 @@ Last updated: 2026-12-29
 - [x] **Project screenshot refresh (2026-12-29)**: replaced Vee/Ra, Bushman's Blessing, Iboga.org, Gershan Lombard and Alchemy of Remembrance with fully loaded 1600×1200 captures; Nicolene Burger kept as-is per request
 - [x] **On-site SEO + AI-search foundation (2026-12-29)**: canonicals, robots meta, OG/Twitter cards, `og-image.png`, JSON-LD graph + per-page schema, generated `robots.txt`, `/llms.txt`, keyword-led titles/descriptions, shared pricing data
 - [x] **Deploy prep (2026-12-29)**: `site.json` url → `https://mattbloem.netlify.app`; socials → real GitHub (`mattbloem007`) + LinkedIn; `netlify.toml` (build `npm run build`, publish `dist`, Node 22); `.gitignore`; LICENSE not added; local git repo on `main`
+- [x] **Regional pricing (2026-12-30)**: IP-based region detection via Netlify Edge Function `/api/geo`; US/UK/EU see local-market USD/GBP/EUR ranges, everyone else ZAR; indicative ranges + fixed written quote copy; region switcher, localStorage + `?region=` override, geo failure fallback; intake budget selector regionalised; FAQ, privacy, llms.txt, OfferCatalog schema and README updated; unit + Playwright tests passing
+- [ ] **Verify regional pricing live** (after Netlify deploy): `curl https://mattbloem.netlify.app/api/geo` should return `{"country":"..."}` with `cache-control: private, no-store`; test `/pricing/` from a US/UK/EU IP or with `?region=us|uk|eu`; confirm edge function is included in the deploy (auto-detected from `netlify/edge-functions/`)
+- [ ] **Review regional price points with Matthew** (see benchmarks in regional pricing notes; adjust `prices` in `src/data/pricing.ts` if needed)
 - [ ] **Publish (awaiting auth)**: create GitHub repo `mattbloem007/mattbloem`, push `main`, create/link Netlify site `mattbloem` (currently serves old React portfolio), deploy, verify live
 - [ ] User inputs needed for off-site SEO + content strategy (see "SEO next steps" below)
 

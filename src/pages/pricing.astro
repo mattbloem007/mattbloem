@@ -7,42 +7,51 @@ import {
   packages,
   instalments,
   included,
-  formatZar as zar,
+  regions,
+  defaultRegion,
+  regionById,
+  formatMoney,
+  formatRange,
+  monthlyInstalment,
 } from "../data/pricing";
 import { STUDIO_ID, absoluteUrl, breadcrumbList } from "../utils/seo";
 
 const seo = {
-  title: "Pricing — One-Time Website Pricing in ZAR | Matthew Bloemetje",
+  title: "Pricing — Website Pricing in ZAR, USD, GBP & EUR | Matthew Bloemetje",
   description:
-    "Clear one-time website pricing in ZAR: self-hosted websites, ecommerce shops and full builds. Pay once or spread the cost over 3, 6 or 12 months.",
+    "Indicative one-time website pricing for South Africa and the rest of the world in ZAR, plus US (USD), UK (GBP) and EU (EUR) ranges. Final quote in writing.",
 };
+
+const defaultRegionMeta = regionById[defaultRegion];
 
 const schema = [
   {
     "@type": "OfferCatalog",
     "@id": `${absoluteUrl("/pricing/")}#packages`,
-    name: "One-time website packages",
-    itemListElement: packages.map((pkg) => ({
-      "@type": "Offer",
-      name: pkg.name,
-      description: pkg.tagline,
-      priceCurrency: "ZAR",
-      ...(pkg.from
-        ? {
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              minPrice: pkg.price,
-              priceCurrency: "ZAR",
-            },
-          }
-        : { price: pkg.price }),
-      url: absoluteUrl("/pricing/"),
-      itemOffered: {
-        "@type": "Service",
-        name: `${pkg.name} website build`,
-        provider: { "@id": STUDIO_ID },
-      },
-    })),
+    name: "One-time website packages by region",
+    itemListElement: packages.flatMap((pkg) =>
+      regions.map((region) => {
+        const price = pkg.prices[region.id];
+        return {
+          "@type": "Offer",
+          name: `${pkg.name} website build — ${region.label} (${region.currency})`,
+          description: pkg.tagline,
+          priceCurrency: region.currency,
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: price.from,
+            maxPrice: price.to,
+            priceCurrency: region.currency,
+          },
+          url: absoluteUrl("/pricing/"),
+          itemOffered: {
+            "@type": "Service",
+            name: `${pkg.name} website build`,
+            provider: { "@id": STUDIO_ID },
+          },
+        };
+      })
+    ),
   },
   breadcrumbList([
     { name: "Home", path: "/" },
@@ -55,22 +64,56 @@ const schema = [
   <PageHead
     eyebrow="Pricing"
     title="Clear prices. Yours outright."
-    lede="One-time builds with fixed pricing agreed in writing before work starts. Pay once, or spread the cost over 3, 6, or 12 monthly instalments."
+    lede="One-time builds with a fixed price agreed in writing before work starts. The ranges below are indicative and follow your region — pay once, or spread the cost over 3, 6, or 12 monthly instalments."
   >
     <p class="note mt-5">
-      All prices in ZAR &middot; Indicative — your final quote is fixed after a scope call
+      Indicative ranges &middot; Your final quote is fixed in writing after a scope call
     </p>
   </PageHead>
 
   <section class="pb-12 md:pb-16">
-    <div class="container">
-      <div class="grid gap-5 lg:grid-cols-3">
+    <div class="container" data-pricing-root data-region={defaultRegion}>
+      <div class="region-bar">
+        <div class="region-summary">
+          <span class="label">Prices shown for</span>
+          <p class="region-current">
+            <span class="region-name" data-region-name>{defaultRegionMeta.label}</span>
+            <span class="region-currency" data-region-currency>{defaultRegionMeta.currency}</span>
+          </p>
+          <p class="note region-note" data-region-note aria-live="polite">
+            Default pricing in {defaultRegionMeta.currency}. You can switch region below.
+          </p>
+        </div>
+
+        <div class="region-options" role="group" aria-label="Choose pricing region">
+          {regions.map((region) => (
+            <button
+              type="button"
+              class="region-option"
+              data-region-option={region.id}
+              aria-pressed={region.id === defaultRegion ? "true" : "false"}
+              aria-label={`Show ${region.label} pricing in ${region.currency}`}
+            >
+              <span class="region-option-code">{region.currency}</span>
+              <span class="region-option-label">{region.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p class="note pricing-note">
+        Typical ranges for a standard project in the selected currency. Your fixed quote is set
+        after a scope call and sits within the range for the agreed work.
+      </p>
+
+      <div class="mt-6 grid gap-5 lg:grid-cols-3">
         {packages.map((pkg, index) => (
           <article
             class:list={[
               "price-card flex flex-col",
               pkg.popular && "price-card--popular",
             ]}
+            data-package-index={index}
           >
             <div class="flex items-center justify-between gap-4">
               <span class="num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -85,8 +128,13 @@ const schema = [
             <p class="price-tagline">{pkg.tagline}</p>
 
             <p class="price-amount">
-              {pkg.from ? <span class="price-from">From</span> : null}
-              <span class="price-figure">{zar(pkg.price)}</span>
+              <span class="price-from">From</span>
+              <span class="price-figure" data-price-entry={index}>
+                {formatMoney(pkg.prices[defaultRegion].from, defaultRegion)}
+              </span>
+            </p>
+            <p class="price-range">
+              Typical range: <span data-price-range={index}>{formatRange(pkg.prices[defaultRegion], defaultRegion)}</span>
             </p>
             <p class="note price-meta">One-time build &middot; or 3 / 6 / 12 instalments</p>
 
@@ -127,22 +175,23 @@ const schema = [
             <thead>
               <tr>
                 <th scope="col">Package</th>
-                <th scope="col">One-time</th>
+                <th scope="col">From</th>
                 {instalments.map((months) => (
                   <th scope="col">{months} months</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {packages.map((pkg) => (
+              {packages.map((pkg, index) => (
                 <tr>
-                  <th scope="row">
-                    {pkg.name}
-                    {pkg.from ? <span> (from)</span> : null}
-                  </th>
-                  <td>{zar(pkg.price)}</td>
+                  <th scope="row">{pkg.name}</th>
+                  <td data-price-entry={index}>
+                    {formatMoney(pkg.prices[defaultRegion].from, defaultRegion)}
+                  </td>
                   {instalments.map((months) => (
-                    <td>{zar(Math.ceil(pkg.price / months))}/mo</td>
+                    <td data-plan-monthly={index} data-months={months}>
+                      {formatMoney(monthlyInstalment(pkg.prices[defaultRegion].from, months), defaultRegion)}/mo
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -150,7 +199,8 @@ const schema = [
           </table>
         </div>
         <p class="note px-5 pb-5 pt-1 md:px-6">
-          Monthly figures are rounded up to the nearest rand and shown for illustration.
+          Monthly figures use the entry (From) price, rounded up to the nearest whole unit, and are
+          shown for illustration. Your payment schedule follows the fixed quote.
         </p>
       </div>
     </div>
@@ -171,6 +221,36 @@ const schema = [
     </div>
   </section>
 
+  <section class="border-t border-[var(--hair)] py-12 md:py-16">
+    <div class="container">
+      <span class="label">Good to know</span>
+      <h2 class="section-h2 mt-3">What shapes the final quote.</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <div class="card">
+          <h3 class="scope-title">Fixed in writing</h3>
+          <p class="scope-copy">
+            After a short scope call you get a written scope and a fixed price before work
+            starts. Anything outside that scope is quoted separately before it is done.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="scope-title">Third-party costs</h3>
+          <p class="scope-copy">
+            Domains, hosting, and payment-processing fees are paid directly to your providers —
+            you own the accounts and can move them whenever you like.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="scope-title">Optional support</h3>
+          <p class="scope-copy">
+            Ongoing maintenance is there if you want it, billed hourly or as a retainer. It is
+            never required — every build includes handover documentation and a walkthrough.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="pb-16 pt-4 md:pb-24">
     <div class="container">
       <CtaPanel
@@ -185,7 +265,286 @@ const schema = [
   </section>
 </Layout>
 
+<script>
+  import {
+    defaultRegion,
+    formatMoney,
+    formatRange,
+    isRegionId,
+    monthlyInstalment,
+    packages,
+    parseRegionId,
+    regionById,
+    regionForCountry,
+    type RegionId,
+  } from "../data/pricing";
+
+  const STORAGE_KEY = "mb-pricing-region";
+  const root = document.querySelector<HTMLElement>("[data-pricing-root]");
+
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-region-option]"));
+    const nameEl = root.querySelector<HTMLElement>("[data-region-name]");
+    const currencyEl = root.querySelector<HTMLElement>("[data-region-currency]");
+    const noteEl = root.querySelector<HTMLElement>("[data-region-note]");
+
+    let userHasChosen = false;
+    let geoRequest: AbortController | null = null;
+
+    // The instalments table sits in a separate section below the cards, so
+    // update prices across the whole page rather than only inside `root`.
+    const updatePrices = (regionId: RegionId) => {
+      packages.forEach((pkg, index) => {
+        const price = pkg.prices[regionId];
+        document.querySelectorAll<HTMLElement>(`[data-price-entry="${index}"]`).forEach((el) => {
+          el.textContent = formatMoney(price.from, regionId);
+        });
+        document.querySelectorAll<HTMLElement>(`[data-price-range="${index}"]`).forEach((el) => {
+          el.textContent = formatRange(price, regionId);
+        });
+        document.querySelectorAll<HTMLElement>(`[data-plan-monthly="${index}"]`).forEach((el) => {
+          const months = Number(el.dataset.months);
+          el.textContent = `${formatMoney(monthlyInstalment(price.from, months), regionId)}/mo`;
+        });
+      });
+    };
+
+    const applyRegion = (regionId: RegionId, note: string) => {
+      const region = regionById[regionId];
+      root.dataset.region = regionId;
+      if (nameEl) nameEl.textContent = region.label;
+      if (currencyEl) currencyEl.textContent = region.currency;
+      if (noteEl) noteEl.textContent = note;
+
+      tabs.forEach((tab) => {
+        tab.setAttribute("aria-pressed", String(tab.dataset.regionOption === regionId));
+      });
+
+      updatePrices(regionId);
+    };
+
+    const syncUrl = (regionId: RegionId) => {
+      const url = new URL(window.location.href);
+      if (regionId === defaultRegion) url.searchParams.delete("region");
+      else url.searchParams.set("region", regionId);
+      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    };
+
+    const readStoredRegion = (): RegionId | null => {
+      try {
+        const stored = window.localStorage.getItem(STORAGE_KEY);
+        return isRegionId(stored) ? stored : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const storeRegion = (regionId: RegionId) => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, regionId);
+      } catch {
+        // Storage can be blocked in private or hardened browser modes — the
+        // switcher still works for the current page view.
+      }
+    };
+
+    const selectedNote = (regionId: RegionId) =>
+      `Selected region. Final quotes are in ${regionById[regionId].currency}.`;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const nextRegion = parseRegionId(tab.dataset.regionOption);
+        if (!nextRegion) return;
+        userHasChosen = true;
+        geoRequest?.abort();
+        storeRegion(nextRegion);
+        syncUrl(nextRegion);
+        applyRegion(nextRegion, selectedNote(nextRegion));
+      });
+    });
+
+    const detectRegion = async () => {
+      const controller = new AbortController();
+      geoRequest = controller;
+      const timeout = window.setTimeout(() => controller.abort(), 3000);
+
+      try {
+        const response = await fetch("/api/geo", {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          credentials: "omit",
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error(`geo_${response.status}`);
+
+        const data: unknown = await response.json();
+        if (userHasChosen) return;
+
+        const country =
+          typeof data === "object" &&
+          data !== null &&
+          "country" in data &&
+          typeof data.country === "string"
+            ? data.country
+            : null;
+
+        if (!country) {
+          applyRegion(defaultRegion, "Showing default ZAR pricing. You can switch region at any time.");
+          return;
+        }
+
+        const regionId = regionForCountry(country);
+        applyRegion(
+          regionId,
+          `Matched to your approximate location. Final quotes are in ${regionById[regionId].currency}.`
+        );
+      } catch {
+        if (userHasChosen) return;
+        applyRegion(defaultRegion, "Showing default ZAR pricing. You can switch region at any time.");
+      } finally {
+        window.clearTimeout(timeout);
+        if (geoRequest === controller) geoRequest = null;
+      }
+    };
+
+    const queryRegion = parseRegionId(new URLSearchParams(window.location.search).get("region"));
+    const storedRegion = readStoredRegion();
+
+    if (queryRegion) {
+      userHasChosen = true;
+      syncUrl(queryRegion);
+      applyRegion(queryRegion, selectedNote(queryRegion));
+    } else if (storedRegion) {
+      userHasChosen = true;
+      applyRegion(storedRegion, `Saved region. Final quotes are in ${regionById[storedRegion].currency}.`);
+    } else {
+      void detectRegion();
+    }
+  }
+</script>
+
 <style>
+  .region-bar {
+    display: grid;
+    gap: 1rem;
+    padding: 1.15rem;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-card);
+    background: var(--card);
+  }
+
+  @media (min-width: 1024px) {
+    .region-bar {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.7fr);
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 1.5rem;
+    }
+  }
+
+  .region-current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  .region-name {
+    font-size: 1.08rem;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--heading);
+  }
+
+  .region-currency {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: var(--chip);
+    font-size: 0.72rem;
+    font-weight: 680;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+
+  .region-note {
+    margin-top: 0.35rem;
+  }
+
+  .region-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .region-options {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .region-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.12rem;
+    width: 100%;
+    height: 100%;
+    padding: 0.6rem 0.75rem 0.65rem;
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--ink-soft);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .region-option[aria-pressed="false"]:hover {
+    border-color: var(--hair-strong);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .region-option[aria-pressed="true"] {
+    border-color: var(--text);
+    background: var(--invert-bg);
+    color: var(--text);
+  }
+
+  .region-option-code {
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .region-option[aria-pressed="true"] .region-option-code {
+    color: var(--accent-strong);
+  }
+
+  .region-option-label {
+    font-size: 0.76rem;
+    font-weight: 540;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .region-option[aria-pressed="true"] .region-option-label {
+    font-weight: 620;
+  }
+
+  .pricing-note {
+    margin-top: 0.8rem;
+    max-width: 72ch;
+  }
+
   .price-card {
     --plus: var(--accent-strong);
     padding: 1.5rem;
@@ -253,8 +612,21 @@ const schema = [
     font-variant-numeric: tabular-nums;
   }
 
-  .price-meta {
+  .price-range {
     margin-top: 0.55rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price-range span {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .price-meta {
+    margin-top: 0.3rem;
   }
 
   .price-features {
@@ -335,13 +707,6 @@ const schema = [
     white-space: nowrap;
   }
 
-  .plan-table tbody th span {
-    font-size: 0.78rem;
-    font-weight: 450;
-    letter-spacing: 0;
-    color: var(--muted);
-  }
-
   .plan-table td {
     color: var(--ink-soft);
     font-variant-numeric: tabular-nums;
@@ -357,5 +722,20 @@ const schema = [
     font-size: 0.96rem;
     line-height: 1.5;
     color: var(--text);
+  }
+
+  .scope-title {
+    font-size: 1.05rem;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--heading);
+  }
+
+  .scope-copy {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
   }
 </style>

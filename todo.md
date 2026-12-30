@@ -12,14 +12,11 @@ Last updated: 2026-12-30
 - [x] **GitHub push (2026-12-30)**: remote `origin` → `https://github.com/mattbloem007/mattbloem.git`; `main` pushed (public repo, default branch `main`); GitHub CLI authenticated as `mattbloem007` with `gh auth setup-git`
 - [x] **Regional pricing (2026-12-30)**: IP-based region detection via Netlify Edge Function `/api/geo`; US/UK/EU see local-market USD/GBP/EUR ranges, everyone else ZAR; indicative ranges + fixed written quote copy; region switcher, localStorage + `?region=` override, geo failure fallback; intake budget selector regionalised; FAQ, privacy, llms.txt, OfferCatalog schema and README updated; unit + Playwright tests passing
 - [x] **Custom domain + analytics (2026-12-30)**: `mattbloem.dev` live (www → apex); `site.json` `url` → `https://mattbloem.dev`; Umami analytics added via `site.json` `analytics` + `Layout.astro` (`b8adce45-3cc2-4c7f-ac42-10cb006fc24e`, self-hosted at `mattbloemanalytics.netlify.app`), restricted to production domains, DNT on, query strings excluded; privacy policy + FAQ + README updated; Playwright Umami tests passing
-- [ ] **Deploy latest commits to Netlify**: live `mattbloem.dev` still serves the pre-regional-pricing build as of 2026-12-30 08:15 UTC (`/api/geo` 404, old pricing title). Verify after deploy:
-  - `curl -i https://mattbloem.dev/api/geo` → `{"country":"..."}` with `cache-control: private, no-store`
-  - `/pricing/` shows regional ranges, region bar and USD/GBP/EUR switching
-  - homepage head includes the Umami script; a visit appears in the Umami dashboard
-  - `https://mattbloem.netlify.app` redirects to `https://mattbloem.dev`
-- [ ] **Verify regional pricing live** (after Netlify deploy): `curl https://mattbloem.dev/api/geo` should return `{"country":"..."}` with `cache-control: private, no-store`; test `/pricing/` from a US/UK/EU IP or with `?region=us|uk|eu`; confirm edge function is included in the deploy (auto-detected from `netlify/edge-functions/`)
+- [x] **Deployed to Netlify (2026-12-30)**: Netlify site `mattbloem` auto-deploys from GitHub `main`; live `https://mattbloem.dev` verified with regional pricing (`/pricing/?region=gbp` → £1,500/£4,600/£6,500), `/api/geo` → `200 {"country":"ZA"}` with `cache-control: private, no-store, max-age=0`, canonical/OG/sitemap/robots/llms on `mattbloem.dev`, Umami script loaded and `/api/send` returned 200
+- [x] **Verify regional pricing live**: `/api/geo` works via Netlify Edge Function; `?region=us|uk|eu` override verified live (GBP); geo result reflects this machine's ZA IP — test from US/UK/EU or trust geo + mapping unit tests
 - [ ] **Review regional price points with Matthew** (see benchmarks in regional pricing notes; adjust `prices` in `src/data/pricing.ts` if needed)
-- [ ] **Publish to Netlify**: GitHub repo `mattbloem007/mattbloem` has `main`; domain `mattbloem.dev` is live but still serving the pre-2026-12-30 build. Link the repo / trigger deploy on Netlify site `mattbloem`, verify live (including `/api/geo` edge function and Umami script)
+- [ ] **Redirect old Netlify subdomain**: added `[[redirects]]` in `netlify.toml` (`https://mattbloem.netlify.app/*` → `https://mattbloem.dev/:splat`, 301) — verify live after that commit deploys
+- [ ] **Confirm Umami dashboard**: check `https://mattbloemanalytics.netlify.app` shows visits for website ID `b8adce45-3cc2-4c7f-ac42-10cb006fc24e`
 - [ ] User inputs needed for off-site SEO + content strategy (see "SEO next steps" below)
 
 ## Screenshot refresh (2026-12-29)
@@ -69,21 +66,21 @@ Files added: `src/utils/seo.ts`, `src/data/pricing.ts`, `src/pages/robots.txt.ts
 On-site technicals are done; rankings for broad "website work" terms also need off-site work and inputs:
 
 ### 1. Decisions / facts needed
-- [x] **Custom domain**: `mattbloem.dev` live (www → apex); `"url"` in `src/data/site.json` set to `https://mattbloem.dev`; canonicals/sitemap/robots/llms derive from it. Confirm `netlify.app` 301s to the custom domain after the next deploy.
-- [ ] **Netlify publish step**: GitHub repo `mattbloem007/mattbloem` is pushed; live domain still serves the old build — link Netlify site `mattbloem` to the repo or deploy `main`.
+- [x] **Custom domain**: `mattbloem.dev` live (www → apex); `"url"` in `src/data/site.json` set to `https://mattbloem.dev`; canonicals/sitemap/robots/llms derive from it. `netlify.toml` 301 redirect from `mattbloem.netlify.app` added — verify live after deploy.
+- [x] **Netlify publish step**: GitHub repo `mattbloem007/mattbloem` pushed; Netlify site `mattbloem` linked and auto-deploying from `main`.
 - [ ] Confirm **location + service area** wording: "Independent web studio — South Africa", structured data has `addressCountry: ZA`, `areaServed: Worldwide`. Confirm whether clients are SA-only, Africa, or worldwide remote; add city/region if local SEO is wanted.
 - [ ] Confirm legal/entity details: trading name preference ("Matthew Bloemetje — Sovereign Web Studio" vs "Sovereign Web Studio"), business email, optional phone/WhatsApp, VAT number if any.
 - [ ] **Profile URLs** for `sameAs`: LinkedIn, X, Instagram, Facebook, Behance/Dribbble, Google Business Profile, YouTube — anything to add to `site.json` socials.
 - [ ] **Google Business Profile** (if accepting local clients): category "Website designer", service area, description, photos, services, booking link, reviews request flow.
 - [ ] **Google Search Console** + **Bing Webmaster Tools** ownership (DNS or HTML verification; can be done once domain is live) + submit sitemap; optionally **IndexNow** key for Bing instant indexing.
-- [x] **Analytics**: self-hosted Umami at `https://mattbloemanalytics.netlify.app` (website ID `b8adce45-3cc2-4c7f-ac42-10cb006fc24e`); script added to all pages via `site.json` `analytics` + `Layout.astro` with `data-domains="mattbloem.dev,www.mattbloem.dev"`, `data-do-not-track="true"`, `data-exclude-search="true"`; privacy policy + FAQ updated. After deploy, confirm pageviews show in the dashboard; set up Search Console / Bing to see search queries.
+- [x] **Analytics**: self-hosted Umami at `https://mattbloemanalytics.netlify.app` (website ID `b8adce45-3cc2-4c7f-ac42-10cb006fc24e`); script added to all pages via `site.json` `analytics` + `Layout.astro` with `data-domains="mattbloem.dev,www.mattbloem.dev"`, `data-do-not-track="true"`, `data-exclude-search="true"`; privacy policy + FAQ updated; live `/api/send` returns 200. Confirm pageviews show in the dashboard; Search Console / Bing still needed for query data.
 - [ ] **Proof & E-E-A-T**: real results/metrics for each case study (traffic, enquiries, load times, sales), client testimonials with names/roles, Matthew's bio/photo/years of experience — case-study problem/outcome copy is still assistant-written/unreviewed.
 - [ ] **Client backlinks**: permission + a credit link from the 6 client sites (e.g. "Site by Matthew Bloemetje" in their footers) — highest-value, lowest-cost authority signal.
 - [ ] **Directory/listing logins** or budget for paid listings/PR; any existing mentions (press, publications, communities).
 - [ ] **Content topics** Matthew can speak to from experience (e.g. website ownership costs, moving off WordPress/Wix, self-hosting in SA, static sites vs builders, ZAR pricing, privacy-friendly analytics) — 1–2 deep articles/month for long-tail and AI citations.
 
 ### 2. Work to do once inputs arrive
-- [ ] Search Console/Bing verification + sitemap submission + IndexNow (domain `mattbloem.dev` already live; confirm `netlify.app` → custom-domain redirect)
+- [ ] Search Console/Bing verification + sitemap submission + IndexNow (domain `mattbloem.dev` already live)
 - [ ] Enrich project case studies with real outcomes/metrics/testimonials + generate per-project OG images if wanted
 - [ ] Add an About page (bio, photo, stack, story) + link from nav/footer and `Person` schema
 - [ ] Add per-service landing pages or expand `/services/` into search-intent sections (e.g. "self-hosted website design", "ecommerce website South Africa", "website migration without lock-in")

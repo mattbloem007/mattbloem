@@ -16,7 +16,7 @@ npm run check     # TypeScript / Astro diagnostics
 
 The site is a static Astro build, deployed on Netlify:
 
-- **Live site:** `https://mattbloem.dev` (www redirects to the apex). Netlify site name: `mattbloem` (`https://mattbloem.netlify.app`).
+- **Live site:** `https://mattbloem.dev` (www redirects to the apex). Netlify site name: `mattbloem` (`https://mattbloem.netlify.app` 301 → `https://mattbloem.dev`).
 - **Build settings** live in `netlify.toml`: build command `npm run build`, publish directory `dist`, Node `22`.
 - **GitHub repo:** `https://github.com/mattbloem007/mattbloem` (branch `main`).
 - **Auto-deploy:** in Netlify, connect the GitHub repo to the `mattbloem` site (Site configuration → Build & deploy → link repository). Every push to `main` then builds and publishes with the settings from `netlify.toml`. Without Git, a manual deploy is `npx netlify-cli deploy --prod --dir=dist` after `npx netlify-cli login`.

@@ -9,3 +9,10 @@
   command = "npm run dev"
   targetPort = 4321
   autoLaunch = false
+
+# Send the old Netlify subdomain to the custom domain so there is one canonical host.
+[[redirects]]
+  from = "https://mattbloem.netlify.app/*"
+  to = "https://mattbloem.dev/:splat"
+  status = 301
+  force = true

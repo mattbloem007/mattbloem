@@ -4,7 +4,8 @@ Last updated: 2026-12-30
 
 ## Project
 - Path: `/home/gabe/Projects/matthewbloemetje`
-- Git: local repo on `main` (initialised 2026-12-29); remote `origin` = `https://github.com/mattbloem007/mattbloem.git` (public, `main` pushed 2026-12-30 via GitHub CLI as `mattbloem007`, `gh auth setup-git` configured); planned deployment on Netlify site `mattbloem` → `https://mattbloem.netlify.app` (replaces old React portfolio at that subdomain)
+- Git: local repo on `main` (initialised 2026-12-29); remote `origin` = `https://github.com/mattbloem007/mattbloem.git` (public, `main` pushed 2026-12-30 via GitHub CLI as `mattbloem007`, `gh auth setup-git` configured)
+- Live domain: `https://mattbloem.dev` (www → apex redirect works); Netlify site `mattbloem` (`https://mattbloem.netlify.app`). As of 2026-12-30 08:15 UTC the domain still served the pre-regional-pricing build (old pricing title, `/api/geo` 404) — latest commits need a Netlify deploy. `mattbloem.netlify.app` returned 200 (not a redirect) on the old deploy; recheck after deploy.
 - Stack: Astro 5 + `@astrojs/tailwind` + Tailwind 3, TypeScript, content collections
 - Site: portfolio / sovereign-web studio for Matthew Bloemetje (independent studio in South Africa, working worldwide)
 - Preview: `python3 -m http.server 8123 --bind 127.0.0.1 --directory dist` → `http://127.0.0.1:8123/`
@@ -49,10 +50,10 @@ All in `public/images/projects/`, 1600×1200 WebP, shown 4:3 on case studies and
 - Built-site verification: all images complete/naturalWidth 1600×1200; `dist` copies match sources; full-page page screenshots confirm rendering.
 
 ## SEO + AI-search foundation (implemented 2026-12-29)
-- **`src/data/site.json` `url`**: `https://mattbloem.netlify.app` (Netlify site name `mattbloem`, live pending account auth; old portfolio currently at that subdomain). Planned custom domain later: `https://mattbloem.dev`. All canonical/sitemap/robots/llms URLs derive from it.
+- **`src/data/site.json` `url`**: `https://mattbloem.dev` (custom domain live; www redirects to apex). All canonical/sitemap/robots/llms/OG/schema URLs derive from it. `analytics` block in the same file configures Umami (see Analytics section).
 - **`src/utils/seo.ts`**: `SITE_URL`, `absoluteUrl()` (adds trailing slash for pages, keeps file extensions), IDs `#studio`, `#matthew`, `#website`, `globalGraph()`, `webPageNode()`, `breadcrumbList()`; OG constants (`/og-image.png`, 1200×630).
 - **`src/components/Seo.astro`**: meta description, optional keywords, canonical (skipped on noindex), robots (`index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`; 404 gets `noindex, nofollow`), OG/Twitter tags (`summary_large_image`, `og:locale en_ZA`, image dims/alt), single JSON-LD `@graph` = global graph + WebPage + extra `schema` nodes.
-- **`src/layouts/Layout.astro`**: forwards `image`, `imageAlt`, `imageWidth`, `imageHeight`, `type`, `noindex`, `schema`; head links `/sitemap.xml` and `/llms.txt` (`rel="alternate"`).
+- **`src/layouts/Layout.astro`**: forwards `image`, `imageAlt`, `imageWidth`, `imageHeight`, `type`, `noindex`, `schema`; head links `/sitemap.xml` and `/llms.txt` (`rel="alternate"`); renders the Umami analytics script in `<head>` from `site.json` `analytics` config.
 - **Schema per page**:
   - all pages: `WebSite`, `ProfessionalService` (name "Matthew Bloemetje — Sovereign Web Studio", email, founder, `PostalAddress` addressCountry ZA, `areaServed` Worldwide, knowsAbout, sameAs GitHub (`mattbloem007`) + LinkedIn (`matthew-bloemetje-9b7928167`)), `Person` (jobTitle "Web designer and developer"), `WebPage`
   - `/faq/`: `FAQPage` + `BreadcrumbList`
@@ -68,7 +69,7 @@ All in `public/images/projects/`, 1600×1200 WebP, shown 4:3 on case studies and
 - **`public/og-image.png`**: 1200×630, 55 KB; raw linen card with MB tile, name/tagline, pill "Independent web studio — South Africa", headline "Websites you own. Forever." (red periods), sub "Self-hosted websites, built once and built to keep.", dark linen rounded block "Yours. / One-time fixed price", footer facts. Source HTML `/tmp/opencode/og/og.html` + script `/tmp/opencode/pw/og.mjs` (uses local Archivo woff2).
 - **Titles/descriptions** (keyword-led, body voice unchanged): Home "Matthew Bloemetje — Self-Hosted Websites You Own Forever"; Services "Services — Self-Hosted Website Design & Builds | …"; Approach "Approach — Self-Hosted Websites You Own | …"; Pricing "Pricing — One-Time Website Pricing in ZAR | …"; Work "Work — Self-Hosted Website Examples | …"; FAQ "FAQ — Self-Hosted Websites, Ownership & Pricing | …"; Values "Values — Ownership, Craft & a Lighter Web | …"; Who I Build For "Who I Build For — Website Clients & Fit | …"; Book "Book an Intro Call — Start Your Website | …"; Contact "Contact — Self-Hosted Websites & Ecommerce | …"; Projects for Clients "Projects for Clients — Tell Me About Your Website". Sitemap page description no longer mentions `.com`.
 - **Socials (`site.json`)**: GitHub `https://github.com/mattbloem007`, LinkedIn `https://www.linkedin.com/in/matthew-bloemetje-9b7928167/` (old Mastodon URL removed).
-- **Still needed from user (off-site/authority/content)**: Netlify auth for first deploy (GitHub pushed 2026-12-30); custom domain purchase + connect/redirect; confirm location/service area & legal entity details; social/profile URLs for `sameAs`; Google Business Profile + search console/Bing access + analytics choice; real case-study results/testimonials; client backlinks; content topics/expertise; budget for listings/PR. Full checklist in `todo.md`.
+- **Still needed from user (off-site/authority/content)**: Netlify auth / deploy of latest commits (GitHub pushed 2026-12-30; domain live on old build); confirm whether `netlify.app` 301s to `mattbloem.dev` after deploy; confirm location/service area & legal entity details; social/profile URLs for `sameAs`; Google Business Profile + Search Console/Bing verification + sitemap submission; real case-study results/testimonials; client backlinks; content topics/expertise; budget for listings/PR. Full checklist in `todo.md`.
 
 ## Regional pricing (implemented 2026-12-30)
 
@@ -84,6 +85,16 @@ All in `public/images/projects/`, 1600×1200 WebP, shown 4:3 on case studies and
 - **Copy/legal**: pricing lede/notes explain indicative ranges + fixed written quote; new "Good to know — What shapes the final quote." cards (fixed in writing, third-party costs, optional support); FAQ pricing answer updated; `/privacy/` discloses approximate-country lookup via own hosting provider + localStorage; `/llms.txt` lists all regional ranges and "set per market, not converted"; README has "Regional pricing (geo lookup)" section.
 - **Tests**: `npm run check` 0 errors; `npm run build` 21 pages; geo unit tests + pricing data tests; Playwright suite `/tmp/opencode/pw/test-regional-pricing.mjs` (run against `netlify dev` :8899 and static `dist` :8124 with mocked `/api/geo`) covering US/UK/EU/ZA/AU geos, failure & timeout fallbacks, no-JS ZAR, tabs, persistence, query override, alias/corrupt storage, late-geo race, mobile overflow, intake budget selector, schema 12 offers. Screenshots in `/tmp/opencode/regional-pricing/`.
 - **Pending**: deploy to Netlify so `/api/geo` runs in production (edge function auto-detected from `netlify/edge-functions/`); no netlify.toml change needed. Verify live with curl + browser; review prices with Matthew.
+
+## Analytics (Umami, implemented 2026-12-30)
+
+- **Service**: self-hosted Umami at `https://mattbloemanalytics.netlify.app` (dashboard same URL); website ID `b8adce45-3cc2-4c7f-ac42-10cb006fc24e`.
+- **Config**: `src/data/site.json` → `analytics: { provider, src, websiteId, domains, dashboard }`; `src/layouts/Layout.astro` imports `site` and renders the Umami tag in `<head>` (inline, `defer`, external `src`) when `src` + `websiteId` are set.
+- **Rendered tag**: `<script defer src="https://mattbloemanalytics.netlify.app/script.js" data-website-id="b8adce45-3cc2-4c7f-ac42-10cb006fc24e" data-domains="mattbloem.dev,www.mattbloem.dev" data-do-not-track="true" data-exclude-search="true"></script>` on all 21 pages.
+- **Safeguards**: `data-domains` limits tracking to production hostnames (localhost/previews not counted); `data-do-not-track="true"` respects DNT; `data-exclude-search="true"` strips query strings (e.g. `?region=uk`) from tracked URLs.
+- **Copy**: `/privacy/` rewritten (cookieless self-hosted Umami, no cookies/IP storage, DNT, tracker blockers fine, aggregate data only, no ads/profiling) and FAQ #07 updated; README has "Analytics (Umami)" section.
+- **Tests**: Playwright `/tmp/opencode/pw/test-umami.mjs` — on `https://mattbloem.dev` (routed to local `dist`) the real Umami script loaded and sent exactly 1 pageview with query stripped; DNT=1 → 0 sends; localhost → 0 sends; all 21 HTML pages include tag once and contain no `mattbloem.netlify.app` URLs. Payload keys observed: `website, screen, language, title, hostname, url, referrer` inside `{type:"event", payload}`.
+- **Pending**: verify live after Netlify deploy that the script fires on `mattbloem.dev` and appears in the Umami dashboard; confirm `mattbloem.netlify.app` redirects to the custom domain.
 
 ## What is implemented
 - **Pages**: `index`, `work/index`, `work/[slug]` (6 projects), `services`, `approach`, `values`, `who-i-build-for`, `projects-for-clients`, `pricing`, `faq`, `contact`, `book`, `sitemap` (HTML), `sitemap.xml.ts`, `robots.txt.ts`, `llms.txt.ts`, `404`, `privacy`, `terms`.

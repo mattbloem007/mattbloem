@@ -6,6 +6,9 @@ import "../styles/globals.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Seo from "../components/Seo.astro";
+import site from "../data/site.json";
+
+const umami = site.analytics;
 
 interface Props {
   title: string;
@@ -63,6 +66,20 @@ const {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" title="LLM-friendly site summary" href="/llms.txt" />
+
+    {
+      umami?.src && umami?.websiteId ? (
+        <script
+          is:inline
+          defer
+          src={umami.src}
+          data-website-id={umami.websiteId}
+          data-domains={umami.domains}
+          data-do-not-track="true"
+          data-exclude-search="true"
+        />
+      ) : null
+    }
   </head>
   <body class="min-h-screen flex flex-col">
     <a class="skip-link" href="#main-content">Skip to content</a>

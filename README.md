@@ -16,11 +16,11 @@ npm run check     # TypeScript / Astro diagnostics
 
 The site is a static Astro build, deployed on Netlify:
 
-- **Netlify site name:** `mattbloem` → `https://mattbloem.netlify.app`. (Planned custom domain later: `mattbloem.dev`.)
+- **Live site:** `https://mattbloem.dev` (www redirects to the apex). Netlify site name: `mattbloem` (`https://mattbloem.netlify.app`).
 - **Build settings** live in `netlify.toml`: build command `npm run build`, publish directory `dist`, Node `22`.
 - **GitHub repo:** `https://github.com/mattbloem007/mattbloem` (branch `main`).
 - **Auto-deploy:** in Netlify, connect the GitHub repo to the `mattbloem` site (Site configuration → Build & deploy → link repository). Every push to `main` then builds and publishes with the settings from `netlify.toml`. Without Git, a manual deploy is `npx netlify-cli deploy --prod --dir=dist` after `npx netlify-cli login`.
-- **Custom domain later (`mattbloem.dev`):** add it in Netlify → Domain management, set it as the primary domain and redirect the netlify.app address to it; then change `"url"` in `src/data/site.json` to `https://mattbloem.dev` and rebuild. Canonicals, sitemap, robots.txt, llms.txt and OG URLs all follow that one value.
+- **Custom domain:** `mattbloem.dev` is set in `src/data/site.json` (`"url": "https://mattbloem.dev"`). Canonicals, sitemap, robots.txt, llms.txt, structured data and OG URLs all derive from that one value. If the domain ever changes, update it there and rebuild.
 
 ---
 
@@ -158,9 +158,9 @@ descriptions for ~140–160.
 ### Off-site SEO (not in the repo)
 
 Ranking for broad terms like "website design" also depends on things a static build
-cannot do alone: a custom domain, Google Business Profile, backlinks from client sites
-and directories, verified Search Console / Bing Webmaster Tools, and real case-study
-proof. See `todo.md` for the checklist and what is still needed from Matthew.
+cannot do alone: a Google Business Profile, backlinks from client sites and directories,
+verified Search Console / Bing Webmaster Tools, and real case-study proof. See
+`todo.md` for the checklist and what is still needed from Matthew.
 
 ---
 
@@ -193,6 +193,23 @@ market (not currency conversions) and displayed as indicative ranges.
 To change prices, edit `prices` in `src/data/pricing.ts` (per region, `from` and `to`),
 then run `npm run build`. Keep `/llms.txt`, the pricing schema and the visible page in
 sync automatically — they all import the same data.
+
+---
+
+## Analytics (Umami)
+
+The site uses a **self-hosted Umami** instance for cookieless page-view analytics.
+
+- **Dashboard:** `https://mattbloemanalytics.netlify.app`
+- **Tracking script:** `https://mattbloemanalytics.netlify.app/script.js`
+- **Website ID:** `b8adce45-3cc2-4c7f-ac42-10cb006fc24e`
+- **Config lives in** `src/data/site.json` under `analytics`, and `src/layouts/Layout.astro` renders the script in `<head>` when `analytics.src` and `analytics.websiteId` are set.
+- The script tag adds three safeguards on top of Umami's defaults:
+  - `data-domains="mattbloem.dev,www.mattbloem.dev"` — tracks only the production domain, so localhost and deploy previews are not counted.
+  - `data-do-not-track="true"` — sends nothing when the visitor has Do Not Track enabled.
+  - `data-exclude-search="true"` — drops query strings (such as `?region=uk`) from page-view URLs.
+- **Privacy copy:** `/privacy/` and the analytics FAQ answer describe Umami (cookieless, self-hosted, no IP storage, respects DNT). Update both if the analytics setup changes.
+- To remove a provider or switch tools, edit the `analytics` block in `site.json` and the script tag in `Layout.astro`, then update the privacy copy.
 
 ---
 
@@ -328,8 +345,7 @@ Blessing, Iboga.org, Nicolene Burger, Gershan Lombard, and Alchemy of Remembranc
 ## Before launch checklist
 
 - [ ] Review the case-study copy for the six live projects (problem/outcome lines)
-- [ ] When a custom domain is live, change `"url"` in `src/data/site.json` and rebuild
-      (canonicals, sitemap, robots.txt and llms.txt all follow it)
+- [x] Custom domain `mattbloem.dev` live; `"url"` in `src/data/site.json` set to it
 - [ ] Review pricing numbers and legal text
 - [ ] Test both Formspree forms and confirm the first submission in your inbox
 - [ ] Test the Cal.com booking flow and set the event's video location

@@ -8,12 +8,12 @@ const email = site.contact.email;
 
 <Layout
   title="Privacy Policy — Matthew Bloemetje"
-  description="How Matthew Bloemetje handles personal information — no tracking pixels, no data selling, privacy by default."
+  description="How Matthew Bloemetje handles personal information — cookieless, self-hosted analytics, no advertising trackers, no data selling."
 >
   <PageHead
     eyebrow="Legal"
     title="Privacy Policy"
-    lede="The short version: this site has no advertising trackers, no third-party analytics, and no data-selling scripts. Here's the full picture."
+    lede="The short version: this site has no advertising trackers and no data-selling scripts. Its analytics are cookieless and self-hosted on my own instance. Here's the full picture."
   >
     <p class="note mt-5">Last updated: December 2026</p>
   </PageHead>
@@ -24,8 +24,9 @@ const email = site.contact.email;
         <div class="legal-section">
           <h2>The short version</h2>
           <p>
-            This site does not use advertising trackers, third-party analytics, or data-selling
-            scripts. I only collect information you choose to send me so I can reply to your
+            This site does not use advertising trackers or data-selling scripts. It uses a
+            self-hosted, cookieless Umami analytics instance so I can see which pages are useful.
+            Otherwise, I only collect information you choose to send me so I can reply to your
             enquiry and, if we work together, deliver your project.
           </p>
         </div>
@@ -36,6 +37,7 @@ const email = site.contact.email;
             <li>Details you provide through the contact or project intake forms, or by email — such as your name, email address, business name, website, and project details.</li>
             <li>Standard technical information that hosting providers may log to keep the site secure and running, such as IP address, browser type, and requested page.</li>
             <li>An approximate country derived from your connection when you open the pricing or project intake page, used only to choose which regional price list or budget options to show. It is not stored in a database and is not used for profiling.</li>
+            <li>Aggregate usage data from my self-hosted Umami analytics — pages viewed, referring site, browser, operating system, device type, and approximate country. It is cookieless and is not used to build a profile of you.</li>
           </ul>
         </div>
 
@@ -52,17 +54,26 @@ const email = site.contact.email;
             site's own hosting provider, Netlify, and does not involve a third-party geolocation
             service.
           </p>
+          <p>
+            Umami analytics data is used only to understand which pages are useful and improve
+            the site. It is not used for advertising, profiling, or sold to anyone.
+          </p>
         </div>
 
         <div class="legal-section">
           <h2>Cookies and analytics</h2>
           <p>
-            This site does not set marketing or tracking cookies. If you manually change the
-            pricing region, that choice is saved in your browser's local storage so it stays
-            selected on your next visit; it is not sent to me. The regional price check asks this
-            site's own hosting provider for an approximate country based on your connection. If
-            analytics are added in future, they will be privacy-respecting and self-hosted where
-            practical.
+            This site does not set marketing or tracking cookies. For page-view statistics I use
+            a self-hosted Umami instance at
+            <a href="https://mattbloemanalytics.netlify.app" rel="noopener">mattbloemanalytics.netlify.app</a>.
+            Umami is cookieless: it does not set cookies, build a cross-site profile, or store
+            your IP address in the analytics database. The tracking script respects Do Not Track
+            and ignores query strings, and you can block it with a browser tracker blocker
+            without affecting the site.
+          </p>
+          <p>
+            If you manually change the pricing region, that choice is saved in your browser's
+            local storage so it stays selected on your next visit; it is not sent to me.
           </p>
         </div>
 

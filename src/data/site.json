@@ -46,6 +46,13 @@
     "contactEndpoint": "https://formspree.io/f/mbgywgzj",
     "intakeEndpoint": "https://formspree.io/f/xqpbnpgb"
   },
-  "url": "https://mattbloem.netlify.app",
+  "analytics": {
+    "provider": "umami",
+    "src": "https://mattbloemanalytics.netlify.app/script.js",
+    "websiteId": "b8adce45-3cc2-4c7f-ac42-10cb006fc24e",
+    "domains": "mattbloem.dev,www.mattbloem.dev",
+    "dashboard": "https://mattbloemanalytics.netlify.app"
+  },
+  "url": "https://mattbloem.dev",
   "stack": "Astro"
 }

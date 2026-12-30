@@ -15,7 +15,7 @@ Last updated: 2026-12-30
 - [x] **Deployed to Netlify (2026-12-30)**: Netlify site `mattbloem` auto-deploys from GitHub `main`; live `https://mattbloem.dev` verified with regional pricing (`/pricing/?region=gbp` → £1,500/£4,600/£6,500), `/api/geo` → `200 {"country":"ZA"}` with `cache-control: private, no-store, max-age=0`, canonical/OG/sitemap/robots/llms on `mattbloem.dev`, Umami script loaded and `/api/send` returned 200
 - [x] **Verify regional pricing live**: `/api/geo` works via Netlify Edge Function; `?region=us|uk|eu` override verified live (GBP); geo result reflects this machine's ZA IP — test from US/UK/EU or trust geo + mapping unit tests
 - [ ] **Review regional price points with Matthew** (see benchmarks in regional pricing notes; adjust `prices` in `src/data/pricing.ts` if needed)
-- [ ] **Redirect old Netlify subdomain**: added `[[redirects]]` in `netlify.toml` (`https://mattbloem.netlify.app/*` → `https://mattbloem.dev/:splat`, 301) — verify live after that commit deploys
+- [x] **Redirect old Netlify subdomain**: `[[redirects]]` in `netlify.toml` (`https://mattbloem.netlify.app/*` → `https://mattbloem.dev/:splat`, 301) live; `https://mattbloem.netlify.app/pricing/` → `301 https://mattbloem.dev/pricing/` verified
 - [ ] **Confirm Umami dashboard**: check `https://mattbloemanalytics.netlify.app` shows visits for website ID `b8adce45-3cc2-4c7f-ac42-10cb006fc24e`
 - [ ] User inputs needed for off-site SEO + content strategy (see "SEO next steps" below)
 

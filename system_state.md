@@ -5,7 +5,7 @@ Last updated: 2026-12-30
 ## Project
 - Path: `/home/gabe/Projects/matthewbloemetje`
 - Git: local repo on `main` (initialised 2026-12-29); remote `origin` = `https://github.com/mattbloem007/mattbloem.git` (public, `main` pushed 2026-12-30 via GitHub CLI as `mattbloem007`, `gh auth setup-git` configured)
-- Live domain: `https://mattbloem.dev` (www → apex redirect works); Netlify site `mattbloem` is linked to the GitHub repo and auto-deploys pushes to `main`. Latest deploy (commit `fcfd48c` + redirects) verified live 2026-12-30: custom domain serves regional pricing, `/api/geo` 200, Umami script present. `netlify.toml` adds a 301 from `https://mattbloem.netlify.app/*` to `https://mattbloem.dev/:splat`.
+- Live domain: `https://mattbloem.dev` (www → apex redirect works); Netlify site `mattbloem` is linked to the GitHub repo and auto-deploys pushes to `main`. Live verified 2026-12-30 (commits `fcfd48c`, `7c5feb4`): custom domain serves regional pricing, `/api/geo` 200 with no-store headers, Umami script loaded and `/api/send` 200, canonical/OG/sitemap/robots/llms use `mattbloem.dev`. `netlify.toml` 301 from `https://mattbloem.netlify.app/*` to `https://mattbloem.dev/:splat` verified live (`/pricing/` → 301 `https://mattbloem.dev/pricing/`).
 - Stack: Astro 5 + `@astrojs/tailwind` + Tailwind 3, TypeScript, content collections
 - Site: portfolio / sovereign-web studio for Matthew Bloemetje (independent studio in South Africa, working worldwide)
 - Preview: `python3 -m http.server 8123 --bind 127.0.0.1 --directory dist` → `http://127.0.0.1:8123/`

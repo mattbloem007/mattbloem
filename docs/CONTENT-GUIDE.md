@@ -41,7 +41,7 @@ stack:
   - "Shopify"
   - "Contentful"
   - "Netlify"
-live_url: "https://vee-ra.netlify.app"
+live_url: "https://veera.co.za"
 image: "/images/projects/vee-ra.webp"
 excerpt: "A shop and journal for a ceremonial cacao brand…"
 problem: "What the client needed…"

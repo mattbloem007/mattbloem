@@ -6,7 +6,7 @@ category: "portal"
 stack:
   - "Gatsby"
   - "Decap CMS"
-live_url: "https://www.iboga.org"
+live_url: "https://iboga-org.netlify.app"
 image: "/images/projects/iboga-org.webp"
 excerpt: "A calm, editorial resource hub for iboga — library, practitioner directory, discussion, and ways to support the work."
 problem: "Iboga.org needed a respectful, well-organised home for balanced information about iboga, with a library, directory, and community pages that editors could update without touching code."

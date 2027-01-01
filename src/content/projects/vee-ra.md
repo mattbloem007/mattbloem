@@ -8,7 +8,7 @@ stack:
   - "Shopify"
   - "Contentful"
   - "Netlify"
-live_url: "https://vee-ra.netlify.app"
+live_url: "https://veera.co.za"
 image: "/images/projects/vee-ra.webp"
 excerpt: "A shop and journal for a ceremonial cacao brand — botanical blends, brew guides, and product pages in one calm storefront."
 problem: "Vee/Ra needed a store for its cacao blends and coffee alternatives that felt as considered as the products themselves — a calm storefront they could shape and update themselves."
